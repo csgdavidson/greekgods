@@ -53,7 +53,7 @@ const statLabels=['Power','Attack','Defence','Speed','God Rating'];
 const catalogue=document.getElementById('meet-gods'),profile=document.getElementById('god-profile');
 function godArtwork(g,detail=false){
  const alt=safe(g.name+' — original fantasy illustration');
- const src='./'+slug(g)+'.webp';
+ const src='./images/'+slug(g)+'.webp';
  return '<div class="god-emblem portrait-frame" style="--god-color:'+g.color+'"><span class="portrait-fallback" aria-hidden="true">'+safe(g.symbol)+'</span><img class="god-portrait" src="'+src+'" alt="'+alt+'" '+(detail?'':'loading="lazy" ')+'decoding="async" onload="this.parentElement.classList.add(\'portrait-ready\')" onerror="this.hidden=true"></div>';
 }
 document.getElementById('god-grid').innerHTML=catalogueData.map(g=>'<a class="god-card" href="#god/'+slug(g)+'" style="--god-color:'+g.color+'">'+godArtwork(g)+'<div class="god-body"><h2>'+safe(g.name)+'</h2><p class="god-subtitle">'+safe(g.title)+'</p><div class="rating"><span>God Rating</span><strong>'+godRating(g)+'</strong></div></div></a>').join('');
