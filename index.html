@@ -94,10 +94,13 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 @media(max-width:350px){.legend-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.legend-effect,.legend-effect i,.legend-aura{animation:none!important}}
 
+
+.duel-page{max-width:1080px;margin:auto}.duel-page h1{font-size:clamp(36px,6vw,68px)}.duel-panel{border:1px solid #a88449;border-radius:14px;padding:clamp(16px,3vw,28px);background:linear-gradient(135deg,#1e3048,#101a2b);margin:20px 0}.duel-panel h2{color:#ffe1a0;margin:0 0 14px}.duel-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.duel-option{cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;border:1px solid #947747;border-radius:10px;background:#162337}.duel-option:has(input:checked){border:2px solid #f6d58c;background:#3c3024;padding:15px}.duel-option input,.duel-pick input{accent-color:#eac16b}.duel-option span,.duel-rules,.duel-picks{font-size:14px;line-height:1.55;color:#e0e7f1}.duel-label{display:block;margin:22px 0 8px;font-weight:bold;color:#f3d28e}.duel-page select{max-width:100%;width:100%;padding:12px;background:#101c2d;color:#fff3d9;border:1px solid #ba9757;border-radius:8px;font-size:16px}.duel-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px;margin:12px 0}.duel-pick{display:flex;align-items:center;gap:7px;padding:9px 6px;background:#1a2b41;border:1px solid #64718a;border-radius:8px;cursor:pointer}.duel-pick:has(input:checked){border-color:#f3d18a;background:#594324}.duel-pick img{width:35px;height:46px;object-fit:cover;border-radius:4px}.duel-rules{margin-top:20px}.duel-rules summary{cursor:pointer;color:#f1d18a}.duel-score{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;align-items:center;text-align:center;border:1px solid #a88449;padding:14px 8px;border-radius:10px;background:#101e30;margin:16px 0}.duel-score span,.duel-score small{display:block;color:#e4c582}.duel-score strong{font-size:36px;color:#fff0c1}.duel-score small{margin-top:6px;font-size:12px}.duel-arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;max-width:850px;margin:auto}.duel-card{border:2px solid #b18a47;border-radius:12px;overflow:hidden;background:#142237;min-width:0;align-self:stretch;display:flex;flex-direction:column}.duel-card h3{color:#f1d18a;font-size:clamp(20px,4vw,30px);margin:10px 12px 5px}.duel-card .duel-card-label{margin:0;padding:8px 10px;text-align:center;background:#2b3850;color:#ffe3a4;font:bold 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}.duel-card .portrait-frame,.duel-card .legend-visual{aspect-ratio:4/4.5;min-height:0}.duel-card .legend-visual .portrait-frame{aspect-ratio:auto}.duel-card .god-portrait{object-position:50% 25%}.duel-card .duel-card-stats{padding:8px 12px 14px;display:grid;gap:5px;font-size:14px}.duel-card-stat{display:flex;justify-content:space-between;gap:6px}.duel-card-stat.chosen{background:#544322;color:#fff2c6;padding:4px;border-radius:4px}.duel-back{flex:1;display:grid;place-content:center;text-align:center;min-height:230px;aspect-ratio:4/6;background:radial-gradient(ellipse,#344760,#0b1424 75%);border:5px double #bd995b;margin:9px;color:#efce89}.duel-back span{font-size:clamp(40px,8vw,80px);display:block}.duel-back small{padding:8px}.duel-versus{font-size:24px;font-weight:bold;color:#f1d18a}.duel-turn{text-align:center}.duel-turn p{line-height:1.6}.duel-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:15px 0}.duel-stat{border:1px solid #bb9757;border-radius:8px;padding:10px 4px;background:#24334a;color:#fff0c9;cursor:pointer;font:bold 14px Georgia,serif}.duel-stat:hover{background:#644b25}.duel-stat strong{display:block;font-size:26px;margin-top:5px}.duel-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.duel-result{text-align:center}.duel-result h2{font-size:clamp(32px,6vw,56px)}.duel-result p{line-height:1.6}.duel-unlocked{border:1px solid #d1a85f;background:#362b21;padding:12px;border-radius:8px;margin:10px auto;max-width:440px;color:#fff0bb}.duel-result .duel-actions{margin-top:22px}@media(max-width:600px){.duel-modes{grid-template-columns:1fr}.duel-arena{gap:6px}.duel-versus{font-size:15px}.duel-back{min-height:135px;margin:5px}.duel-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.duel-card .duel-card-stats{font-size:12px;padding:8px}.duel-card h3{margin:8px}.duel-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><span>Battle of the Gods · soon</span><span>Rankings · soon</span><a href="#collection">Divine Collection</a></nav></header>
+<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><a href="#duel">Battle of the Gods</a><span>Rankings · soon</span><a href="#collection">Divine Collection</a></nav></header>
 <main>
 <section id="home" class="hero olympus-hero" aria-labelledby="welcome">
   <div class="olympus-scene" aria-hidden="true">
@@ -145,10 +148,34 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <p class="eyebrow">The vault of Olympus</p><h1 id="collection-title">Divine Collection</h1>
 <p class="catalogue-intro">Discover the 15 legendary editions. Each has its own animated divine power and the same statistics as its original card. Complete its challenge in Divine Duel to earn it.</p>
 <div class="collection-summary"><div><strong id="legend-count">0 / 15</strong><span>Legendary cards collected</span></div><progress id="legend-progress" value="0" max="15" aria-label="Legendary cards collected"></progress></div>
-<p class="collection-note">The vault is open for previews. Unlocking begins when Divine Duel is available. Your collection will be saved in this browser; no account is needed.</p>
+<p class="collection-note">Complete matches in <a href="#duel">Divine Duel</a> to unlock cards. Your collection is saved in this browser; no account is needed.</p>
 <div class="collection-tools"><label for="legend-filter">Show</label><select id="legend-filter"><option value="all">All cards</option><option value="locked">Locked</option><option value="unlocked">Unlocked</option></select></div>
 <div class="legend-grid" id="legend-grid"></div>
 <dialog id="legend-dialog" aria-labelledby="legend-dialog-title"><div id="legend-preview"></div><form method="dialog"><button class="button" type="submit">Close preview</button></form></dialog>
+</section>
+<section id="divine-duel" class="duel-page" aria-labelledby="duel-title" hidden>
+<p class="eyebrow">Battle of the Gods · Card game</p><h1 id="duel-title">Divine Duel</h1><p class="catalogue-intro">Challenge the gods in a five-round contest of divine statistics. Choose wisely: the winner of each round chooses the next statistic.</p>
+<div id="duel-setup" class="duel-panel">
+<h2>Choose your challenge</h2>
+<form id="duel-form">
+<fieldset><legend>Game mode</legend><div class="duel-modes">
+<label class="duel-option"><input type="radio" name="duel-mode" value="random" checked><strong>Random Deck</strong><span>Five random gods each.</span></label>
+<label class="duel-option"><input type="radio" name="duel-mode" value="deck"><strong>Build Your Deck</strong><span>Choose your own five gods.</span></label>
+<label class="duel-option"><input type="radio" name="duel-mode" value="champion"><strong>Champion Mode</strong><span>One god against five challengers.</span></label>
+</div></fieldset>
+<label class="duel-label" for="duel-difficulty">AI difficulty</label><select id="duel-difficulty"><option value="mortal">Mortal — random</option><option value="demigod">Demigod — sometimes strategic</option><option value="god">God — strategic</option><option value="olympian">Olympian — learns from revealed cards</option></select>
+<div id="duel-picker" hidden><p id="duel-picker-label"></p><div id="duel-picks" class="duel-picks"></div></div>
+<p id="duel-setup-status" role="status"></p><button id="duel-start" type="submit" class="button">Enter the arena →</button>
+</form>
+<details class="duel-rules"><summary>How to play</summary><p>Each round compares one statistic. Higher wins a point; equal scores draw. You choose first, and the round winner chooses next (draws keep the current chooser). In deck modes, the top card is played automatically and used once. In Champion Mode, your champion stays for all five rounds. Most round wins takes the match. The AI cannot inspect your hidden card; Olympian can remember previously revealed cards. Legendary editions are cosmetic and never increase statistics. Finish a match to save challenge progress.</p></details>
+</div>
+<div id="duel-match" hidden>
+<div class="duel-score"><div><span>You</span><strong id="duel-you-score">0</strong></div><div><span id="duel-round">Round 1 / 5</span><small id="duel-mode-label"></small></div><div><span>AI</span><strong id="duel-ai-score">0</strong></div></div>
+<div class="duel-arena"><article id="duel-player-card" class="duel-card"></article><div class="duel-versus" aria-hidden="true">VS</div><article id="duel-opponent-card" class="duel-card"></article></div>
+<div class="duel-panel duel-turn"><h2 id="duel-turn-title"></h2><p id="duel-message" role="status" aria-live="polite"></p><div id="duel-stat-buttons" class="duel-stats"></div><div class="duel-actions"><button id="duel-ai-play" class="button" type="button" hidden>Reveal AI choice →</button><button id="duel-next" class="button" type="button" hidden>Next round →</button><button id="duel-quit" class="button secondary" type="button">Leave match</button></div></div>
+<details class="duel-rules"><summary>Round history</summary><ol id="duel-history"></ol></details>
+</div>
+<div id="duel-result" class="duel-panel duel-result" hidden tabindex="-1"><p class="eyebrow">The verdict of Olympus</p><h2 id="duel-result-title"></h2><p id="duel-result-score"></p><p id="duel-result-progress"></p><div id="duel-unlocks"></div><div class="duel-actions"><button id="duel-replay" type="button" class="button">Play again</button><a class="button secondary" href="#collection">Divine Collection →</a></div></div>
 </section>
 </main><footer>Greek Gods · A mythology adventure in development</footer>
 <script>
@@ -215,14 +242,112 @@ document.getElementById('legend-grid').addEventListener('click',event=>{
  legendDialog.showModal();
 });
 
+
+const duelPage=document.getElementById('divine-duel'),de=id=>document.getElementById(id);
+const duelModes={random:'Random Deck',deck:'Build Your Deck',champion:'Champion Mode'};
+const duelDifficulties={mortal:'Mortal',demigod:'Demigod',god:'God',olympian:'Olympian'};
+const duelStatKeys=['powerWins','attackWins','defenceWins','speedWins','ratingWins'];
+const duelModeKeys={random:'randomWins',deck:'deckWins',champion:'championWins'};
+const duelValues=g=>[...g.stats,godRating(g)];
+function duelShuffle(items,rng=Math.random){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function newDuel(mode,difficulty,chosen=[],rng=Math.random){
+ if(!Object.hasOwn(duelModes,mode)||!Object.hasOwn(duelDifficulties,difficulty))throw Error('Invalid game settings');
+ const need=mode==='deck'?5:mode==='champion'?1:0;
+ if(need&&(chosen.length!==need||new Set(chosen).size!==need||chosen.some(g=>!catalogueData.includes(g))))throw Error('Invalid deck');
+ const player=need?duelShuffle(chosen,rng):duelShuffle(catalogueData,rng).slice(0,5);
+ const ai=duelShuffle(catalogueData.filter(g=>!player.includes(g)),rng).slice(0,5);
+ return {mode,difficulty,player,ai,round:0,playerScore:0,aiScore:0,chooser:'player',history:[],phase:'choose',saved:false};
+}
+// AI receives only its own current card, difficulty and already revealed opponents.
+function duelAIChoice(card,difficulty,seen=[],rng=Math.random){
+ const values=duelValues(card);
+ if(difficulty==='mortal'||(difficulty==='demigod'&&rng()<.55))return Math.floor(rng()*5);
+ let possible=catalogueData.filter(g=>g!==card);
+ if(difficulty==='olympian'&&seen.length){const distinct=new Set(seen.map(g=>g.name));possible=distinct.size===1&&seen.length>=2?seen.slice(-1):possible.filter(g=>!distinct.has(g.name));if(!possible.length)possible=catalogueData.filter(g=>g!==card);}
+ const strength=values.map((v,i)=>possible.reduce((sum,g)=>sum+(v>duelValues(g)[i]?1:v===duelValues(g)[i]?.5:0),0)/possible.length);
+ if(difficulty==='demigod')return values.indexOf(Math.max(...values));
+ const best=Math.max(...strength),options=strength.map((v,i)=>v===best?i:-1).filter(i=>i>=0);
+ return options[Math.floor(rng()*options.length)];
+}
+const duelPlayer=s=>s.player[s.mode==='champion'?0:s.round];
+function duelResolve(s,stat){
+ if(s.phase!=='choose'||s.round>=5||!Number.isInteger(stat)||stat<0||stat>4)return false;
+ const p=duelPlayer(s),a=s.ai[s.round],pv=duelValues(p)[stat],av=duelValues(a)[stat];
+ const winner=pv>av?'player':pv<av?'ai':'draw';
+ if(winner==='player')s.playerScore++;if(winner==='ai')s.aiScore++;
+ s.history.push({round:s.round+1,player:p,ai:a,stat,pv,av,winner,chooser:s.chooser});
+ if(winner!=='draw')s.chooser=winner;
+ s.phase='revealed';return true;
+}
+function duelAdvance(s){if(s.phase!=='revealed')return false;s.round++;s.phase=s.round===5?'finished':'choose';return true;}
+function duelAchievements(s){
+ if(s.phase!=='finished'||s.history.length!==5)return {};
+ const counts={};const add=k=>counts[k]=(counts[k]||0)+1;
+ for(const r of s.history)if(r.winner==='player'){add(duelStatKeys[r.stat]);add('totalRoundsWon');}
+ if(s.playerScore>s.aiScore){add('totalWins');add(s.difficulty+'Wins');add(duelModeKeys[s.mode]);if(s.mode!=='champion'&&s.playerScore===5)add('perfectWins');}
+ return counts;
+}
+let duelState=null;
+function duelMode(){return de('duel-form').querySelector('input[name="duel-mode"]:checked').value;}
+function updateDuelPicker(){
+ const mode=duelMode(),need=mode==='deck'?5:mode==='champion'?1:0;de('duel-picker').hidden=!need;
+ if(need){de('duel-picker-label').textContent=need===5?'Select exactly five gods. Your deck will be shuffled.':'Select one champion.';de('duel-picks').innerHTML=catalogueData.map(g=>'<label class="duel-pick"><input type="'+(need===1?'radio':'checkbox')+'" name="duel-god" value="'+slug(g)+'"><img src="./images/'+slug(g)+'.webp" alt="" loading="lazy"><span>'+safe(g.name)+'</span></label>').join('');}
+ else de('duel-picks').replaceChildren();
+ updateDuelSelection();
+}
+function updateDuelSelection(){
+ const mode=duelMode(),need=mode==='deck'?5:mode==='champion'?1:0;
+ const picks=[...de('duel-picks').querySelectorAll('input')],count=picks.filter(i=>i.checked).length;
+ for(const p of picks)p.disabled=mode==='deck'&&count===5&&!p.checked;
+ de('duel-start').disabled=need>0&&count!==need;
+ de('duel-setup-status').textContent=need?count+' / '+need+' selected':'';
+}
+function duelCard(g,owner,chosen=-1){
+ const l=legendaryData.find(l=>l.name===g.name),unlocked=owner==='Your card'&&l&&readLegendProgress()[l.key]>=l.target;
+ return '<p class="duel-card-label">'+owner+'</p>'+(unlocked?legendVisual(g,l):godArtwork(g,true))+'<h3>'+safe(g.name)+'</h3><div class="duel-card-stats">'+statLabels.map((label,i)=>'<div class="duel-card-stat'+(chosen===i?' chosen':'')+'"><span>'+label+'</span><strong>'+duelValues(g)[i]+'</strong></div>').join('')+'</div>';
+}
+function renderDuel(){
+ const s=duelState;if(!s)return;
+ de('duel-setup').hidden=true;de('duel-match').hidden=s.phase==='finished';de('duel-result').hidden=s.phase!=='finished';
+ if(s.phase==='finished'){finishDuel();return;}
+ const revealed=s.phase==='revealed',last=revealed?s.history.at(-1):null,p=duelPlayer(s);
+ de('duel-you-score').textContent=s.playerScore;de('duel-ai-score').textContent=s.aiScore;de('duel-round').textContent='Round '+(s.round+1)+' / 5';de('duel-mode-label').textContent=duelModes[s.mode]+' · '+duelDifficulties[s.difficulty];
+ de('duel-player-card').innerHTML=duelCard(p,'Your card',last?.stat);
+ de('duel-opponent-card').innerHTML=revealed?duelCard(last.ai,'AI card',last.stat):'<p class="duel-card-label">AI card</p><div class="duel-back"><span aria-hidden="true">🏛</span><small>Hidden challenger</small></div>';
+ de('duel-turn-title').textContent=revealed?(last.winner==='player'?'You win the round!':last.winner==='ai'?'The AI wins the round':'A divine draw!'):(s.chooser==='player'?'Choose your statistic':'The AI chooses this round');
+ de('duel-message').textContent=revealed?statLabels[last.stat]+': '+p.name+' '+last.pv+' vs '+last.ai.name+' '+last.av+'. '+(s.round===4?'The match is complete.':(s.chooser==='player'?'You choose next.':'The AI chooses next.')):(s.chooser==='player'?'Choose the strongest statistic for '+p.name+'. The opponent is hidden.':'Reveal the AI choice when you are ready.');
+ de('duel-stat-buttons').innerHTML=!revealed&&s.chooser==='player'?statLabels.map((label,i)=>'<button class="duel-stat" type="button" data-stat="'+i+'">'+label+'<strong>'+duelValues(p)[i]+'</strong></button>').join(''):'';
+ de('duel-ai-play').hidden=revealed||s.chooser!=='ai';de('duel-next').hidden=!revealed;de('duel-next').textContent=s.round===4?'See match results →':'Next round →';
+ de('duel-history').innerHTML=s.history.length?s.history.map(r=>'<li>Round '+r.round+': '+safe(r.player.name)+' '+r.pv+' – '+r.av+' '+safe(r.ai.name)+' ('+statLabels[r.stat]+') · '+(r.winner==='player'?'You won':r.winner==='ai'?'AI won':'Draw')+'</li>').join(''):'<li>No rounds played yet.</li>';
+}
+function finishDuel(){
+ const s=duelState;if(!s||s.phase!=='finished'||s.saved)return;
+ s.saved=true;const before=readLegendProgress(),saved=recordDuelAchievements(duelAchievements(s)),after=readLegendProgress();
+ const newly=legendaryData.filter(l=>before[l.key]<l.target&&after[l.key]>=l.target);
+ de('duel-result-title').textContent=s.playerScore>s.aiScore?'Victory is yours!':s.playerScore<s.aiScore?'The AI wins!':'A legendary draw!';
+ de('duel-result-score').textContent='You '+s.playerScore+' — '+s.aiScore+' AI · '+(5-s.playerScore-s.aiScore)+' drawn rounds';
+ de('duel-result-progress').textContent=saved?'Your Legendary Card challenge progress has been saved.':'This browser blocked saving; your match score is shown, but challenge progress could not be stored.';
+ de('duel-unlocks').innerHTML=newly.map(l=>'<div class="duel-unlocked">✧ Legendary card unlocked!<br><strong>'+safe(l.name)+' — '+safe(l.title)+'</strong></div>').join('');
+ de('duel-result').focus();
+}
+function resetDuel(){duelState=null;de('duel-setup').hidden=false;de('duel-match').hidden=true;de('duel-result').hidden=true;updateDuelSelection();}
+de('duel-form').addEventListener('change',e=>{if(e.target.name==='duel-mode')updateDuelPicker();else updateDuelSelection();});
+de('duel-form').addEventListener('submit',e=>{e.preventDefault();const chosen=[...de('duel-picks').querySelectorAll('input:checked')].map(i=>catalogueData.find(g=>slug(g)===i.value));try{duelState=newDuel(duelMode(),de('duel-difficulty').value,chosen);renderDuel();}catch{de('duel-setup-status').textContent='Choose the required number of gods to start.';}});
+de('duel-stat-buttons').addEventListener('click',e=>{const b=e.target.closest('button[data-stat]');if(b&&duelState?.chooser==='player'&&duelResolve(duelState,Number(b.dataset.stat)))renderDuel();});
+de('duel-ai-play').addEventListener('click',()=>{const s=duelState;if(s?.chooser==='ai'&&s.phase==='choose'){const stat=duelAIChoice(s.ai[s.round],s.difficulty,s.history.map(r=>r.player));if(duelResolve(s,stat))renderDuel();}});
+de('duel-next').addEventListener('click',()=>{if(duelState&&duelAdvance(duelState))renderDuel();});
+de('duel-replay').addEventListener('click',resetDuel);
+de('duel-quit').addEventListener('click',()=>{if(confirm('Leave this unfinished duel? Challenge progress is saved only after completing a match.'))resetDuel();});
+updateDuelPicker();
+
 function showPage(){
  const hash=location.hash;const selected=hash.startsWith('#god/')?catalogueData.find(g=>slug(g)===hash.slice(5)):null;
- const isCollection=hash==='#collection';const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
- home.hidden=isCollection||isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;legendCollection.hidden=!isCollection;if(isCollection)renderLegendCollection();else if(legendDialog.open)legendDialog.close();
+ const isDuel=hash==='#duel';const isCollection=hash==='#collection';const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
+ home.hidden=isDuel||isCollection||isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;duelPage.hidden=!isDuel;legendCollection.hidden=!isCollection;if(isCollection)renderLegendCollection();else if(legendDialog.open)legendDialog.close();
  if(selected)renderGod(selected);
- const active=isCollection?'#collection':isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
+ const active=isDuel?'#duel':isCollection?'#collection':isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
  document.querySelectorAll('nav a').forEach(link=>{if(link.getAttribute('href')===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- document.title=(isCollection?'Divine Collection':selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
+ document.title=(isDuel?'Divine Duel':isCollection?'Divine Collection':selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
 }
 window.addEventListener('hashchange',()=>{showPage();window.scrollTo(0,0);});showPage();
 
