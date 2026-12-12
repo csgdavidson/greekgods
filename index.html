@@ -12,14 +12,70 @@
 .catalogue{max-width:1120px;margin:auto}.catalogue h1,.profile h1{font-size:clamp(36px,6vw,64px)}.catalogue-intro{max-width:680px;line-height:1.7;color:#d5dbe5}.god-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:24px 0}.god-card{display:flex;flex-direction:column;text-decoration:none;border:1px solid #967847;border-radius:13px;overflow:hidden;background:#152236;color:#fff3dc;transition:border-color .2s,transform .2s}.god-card:hover,.god-card:focus-visible{border-color:#ffdb89;transform:translateY(-3px)}.god-emblem{min-height:120px;display:grid;place-items:center;background:radial-gradient(ellipse at top,var(--god-color),#27384c 48%,#101a29 90%);border-bottom:1px solid #9a7b43;font-size:55px;text-shadow:0 4px 16px #000}.god-body{padding:16px;flex:1}.god-body h2{font-size:25px;margin:0 0 5px;color:#f5d28c}.god-subtitle{font-size:14px;line-height:1.5;color:#d5dbe5;min-height:42px;margin:0 0 12px}.rating{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f1d18a;border-top:1px solid #45536a;padding-top:12px;font-weight:bold}.rating strong{font-size:26px}.profile{max-width:950px;margin:auto}.profile-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;margin:20px 0}.profile-card,.profile-info{border:1px solid #967847;border-radius:13px;background:#152236;padding:22px}.profile-card .god-emblem{min-height:185px;border-radius:8px;font-size:80px;border:1px solid #967847}.stat-row{display:grid;grid-template-columns:1fr auto;gap:6px;margin:14px 0;font-size:16px}.stat-track{grid-column:1/-1;height:9px;background:#34435a;border-radius:999px;overflow:hidden}.stat-fill{height:100%;background:linear-gradient(90deg,#b48742,#f9d98e);border-radius:999px}.profile h2{color:#f1d18a;margin:0 0 10px;font-size:24px}.profile-info p{line-height:1.7;margin:0 0 20px}.profile-info dt{color:#f1d18a;font-weight:bold}.profile-info dd{margin:4px 0 15px;line-height:1.6}.game-note{font-size:14px;color:#d5dbe5;line-height:1.5}.profile-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.catalogue h1,.profile h1{margin-top:10px}@media(max-width:650px){.profile-layout{grid-template-columns:1fr}.god-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.god-body{padding:12px}.god-body h2{font-size:21px}.god-emblem{font-size:44px;min-height:95px}.god-subtitle{min-height:60px}.profile-card,.profile-info{padding:16px}}@media(max-width:340px){.god-grid{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.god-card{transition:none}.god-card:hover{transform:none}}
 
 .portrait-frame{position:relative;display:grid;place-items:center;min-height:0;aspect-ratio:4/5;overflow:hidden}.portrait-frame .god-portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;opacity:0}.portrait-frame.portrait-ready .god-portrait{opacity:1}.portrait-frame.portrait-ready .portrait-fallback{visibility:hidden}.profile-card .portrait-frame{aspect-ratio:2/3;min-height:0}.profile-card .portrait-frame .god-portrait{object-fit:contain;background:#0b1422}.portrait-frame img[hidden]{display:none!important}
+
+/* The Olympus homepage: original character art with real, accessible HTML text. */
+body:has(#home:not([hidden])){background:radial-gradient(ellipse at 50% 20%,#253d59 0,#0c182a 48%,#070d17 90%)}
+header{position:relative;background:linear-gradient(180deg,#17263a,#080f1b);border-block:4px double #ad8546;gap:18px}
+header::after{content:"";position:absolute;bottom:-7px;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#d6af61,transparent);pointer-events:none}
+.brand{color:#f9df9d;text-shadow:0 2px 12px #c58a3c44;white-space:nowrap}
+nav a,nav span{background:linear-gradient(#21324a,#0c1523);border:1px solid #a7864b;box-shadow:inset 0 0 0 2px #b4934b25;padding:11px 15px}
+nav a:hover,nav a[aria-current=page]{color:#fff1cc;background:linear-gradient(#755329,#3b2b1a);border-color:#f6d88d;box-shadow:0 0 14px #d9aa5033,inset 0 0 0 2px #eac67833}
+nav span{border-color:#59616a;color:#c2cad5;background:#101c2b;box-shadow:none}
+main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36px)}
+.olympus-hero{isolation:isolate;position:relative;min-height:clamp(590px,74vh,760px);display:grid;place-items:center;overflow:hidden;padding:64px 20px 75px;border:5px double #cfa95c;border-radius:7px;background:#101c31;box-shadow:0 24px 85px #0008,inset 0 0 35px #000}
+.olympus-hero::before,.olympus-hero::after{content:"";position:absolute;left:0;right:0;height:9px;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,#d6ad5d 0 2px,#1d2030 2px 7px,#d6ad5d 7px 9px,#1d2030 9px 14px);border-block:1px solid #d6ad5d;opacity:.85}
+.olympus-hero::before{top:0}.olympus-hero::after{bottom:0}
+.olympus-scene{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 10%,#7a93ae,#263b58 30%,#0d1728 76%)}
+.olympus-stars{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 6%,#ffdfa755,transparent 35%),radial-gradient(ellipse at 20% 22%,#b1ddff33,transparent 40%);opacity:.8}
+.olympus-portrait{position:absolute;top:0;bottom:0;width:47%;background-size:cover;background-repeat:no-repeat}
+.olympus-zeus{left:0;background-image:url("./images/zeus.webp");background-position:50% 27%;mask-image:linear-gradient(to right,#000 50%,transparent 100%)}
+.olympus-athena{right:0;background-image:url("./images/athena.webp");background-position:50% 24%;mask-image:linear-gradient(to left,#000 50%,transparent 100%)}
+.olympus-atmosphere{position:absolute;inset:0;background:linear-gradient(0deg,#08121f 0%,transparent 32%,transparent 75%,#0a14204d),linear-gradient(90deg,transparent 5%,#0b172852 30%,#091421dd 45%,#091421dd 55%,#0b172852 70%,transparent 95%)}
+.olympus-content{width:min(100%,660px);position:relative;z-index:2;margin:auto;text-align:center;padding:0 clamp(0px,1vw,10px)}
+.olympus-kicker{font-size:12px;letter-spacing:.25em;color:#ffe3a3;text-shadow:0 2px 5px #000}
+.olympus-temple{width:112px;height:auto;margin:6px auto 14px;filter:drop-shadow(0 0 18px #e9b95d55)}
+.olympus-content h1{margin:0;font-weight:normal;letter-spacing:.025em;color:#ffe6a8;text-transform:uppercase;text-shadow:0 2px 1px #8e602c,0 5px 18px #000,0 0 35px #e9a34b33;line-height:1.04}
+.olympus-content h1 span{display:block;font-size:clamp(25px,3.2vw,48px);letter-spacing:.1em}
+.olympus-content h1 strong{display:block;font-size:clamp(53px,7.6vw,110px);letter-spacing:.025em}
+.olympus-rule{height:20px;display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto;color:#edc87f;max-width:350px}
+.olympus-rule::before,.olympus-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#e9c478)}
+.olympus-rule::after{transform:rotate(180deg)}
+.olympus-hero .olympus-intro{max-width:475px;font-size:clamp(16px,1.5vw,20px);line-height:1.7;color:#fff7e9;text-shadow:0 2px 5px #000;margin:0 auto 26px}
+.olympus-actions{display:flex;justify-content:center;align-items:center;gap:13px;flex-wrap:wrap}
+.olympus-primary{padding:17px 27px;background:linear-gradient(#fff0bb,#eac16a 48%,#b37a30);border:3px double #fff0b7;text-transform:uppercase;letter-spacing:.055em;box-shadow:0 0 26px #e9ad4e55,0 6px 18px #0007}
+.olympus-secondary{border:1px solid #b99554;background:#142336d9;color:#ffe3a7}
+.olympus-hero .olympus-facts{display:flex;justify-content:center;gap:10px 19px;flex-wrap:wrap;font:12px/1.5 system-ui,sans-serif;color:#e2d2b1;margin:26px auto 0;letter-spacing:.03em}
+.olympus-facts span+span::before{content:"◆";font-size:8px;color:#d5b064;margin-right:15px}
+.olympus-credits{position:absolute;bottom:25px;left:22px;right:22px;display:flex;justify-content:space-between;gap:12px;font:12px Georgia,serif;color:#f2dfb2;text-shadow:0 2px 5px #000}
+@media(max-width:950px){.olympus-portrait{width:51%}.olympus-atmosphere{background:linear-gradient(0deg,#08121f 0%,#0b172825 45%,#09142144),radial-gradient(ellipse at 50% 55%,#091421ef 5%,#091421a8 40%,transparent 75%)}.olympus-content{max-width:570px}}
+@media(max-width:600px){header{padding:14px 10px;gap:12px}nav{gap:6px}nav a,nav span{font-size:12px;padding:8px 10px}main:has(#home:not([hidden])){padding:15px 8px}.olympus-hero{min-height:660px;padding:220px 14px 38px;display:block}.olympus-portrait{top:0;bottom:auto;height:300px;width:55%;background-position:50% 16%;mask-image:linear-gradient(to bottom,#000 50%,transparent 100%)}.olympus-atmosphere{background:linear-gradient(0deg,#091421 0%,#091421 52%,#09142122 88%,transparent 100%)}.olympus-content{max-width:420px}.olympus-temple{width:65px;margin:0 auto 8px}.olympus-kicker{font-size:10px;letter-spacing:.14em}.olympus-content h1 span{font-size:25px}.olympus-content h1 strong{font-size:clamp(39px,12vw,65px)}.olympus-rule{margin:10px auto;height:14px}.olympus-hero .olympus-intro{font-size:16px;line-height:1.6;margin-bottom:20px}.olympus-actions{gap:9px;flex-direction:column}.olympus-actions .button{width:100%;max-width:310px}.olympus-hero .olympus-facts{font-size:11px;gap:7px 12px;margin-top:20px}.olympus-facts span+span::before{margin-right:8px}.olympus-credits{display:none}}
+
 </style>
 </head>
 <body>
 <header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><span>Battle of the Gods · soon</span><span>Rankings · soon</span><span>Divine Collection · soon</span></nav></header>
 <main>
-<section id="home" class="hero" aria-labelledby="welcome">
-<svg class="temple" viewBox="0 0 400 210" aria-hidden="true"><defs><linearGradient id="marble" x2="0" y2="1"><stop stop-color="#fff2d1"/><stop offset="1" stop-color="#b69b70"/></linearGradient></defs><path fill="#24374b" d="M0 180L70 120 112 151 195 90 250 145 300 108 400 175V210H0Z"/><path fill="#405469" d="M0 200L105 150 164 181 230 147 300 170 400 140V210H0Z"/><g fill="url(#marble)" stroke="#edcf8e" stroke-width="1.5"><path d="M72 70L200 12 328 70Z"/><rect x="81" y="73" width="238" height="12"/><rect x="91" y="86" width="218" height="9"/><rect x="99" y="96" width="202" height="73" fill="#243145"/><path d="M100 94h23v75h-23z M144 94h23v75h-23z M189 94h23v75h-23z M233 94h23v75h-23z M277 94h23v75h-23z"/><rect x="87" y="169" width="226" height="9"/><rect x="76" y="178" width="248" height="9"/><rect x="65" y="187" width="270" height="9"/></g><path d="M350 14l-19 36 17-5-12 35 34-51-19 7 12-22" fill="#fff3bd"/></svg>
-<p class="eyebrow">Myths · Legends · Divine powers</p><h1 id="welcome">Welcome to Olympus</h1><p>Discover the world of 15 Greek gods and goddesses. Explore their stories, compare their powers and discover which god you are most like.</p><a class="button" href="#gods">Explore the Gods →</a> <a class="button secondary" href="#quiz">Take the personality quiz</a>
+<section id="home" class="hero olympus-hero" aria-labelledby="welcome">
+  <div class="olympus-scene" aria-hidden="true">
+    <div class="olympus-stars"></div>
+    <div class="olympus-portrait olympus-zeus"></div>
+    <div class="olympus-portrait olympus-athena"></div>
+    <div class="olympus-atmosphere"></div>
+  </div>
+  <div class="olympus-content">
+    <p class="eyebrow olympus-kicker">Myths · Legends · Divine powers</p>
+    <svg class="olympus-temple" viewBox="0 0 240 132" aria-hidden="true">
+      <defs><linearGradient id="temple-gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bc"/><stop offset="1" stop-color="#ad7833"/></linearGradient></defs>
+      <g fill="url(#temple-gold)" stroke="#f6d68f" stroke-width=".6"><path d="M16 43L120 4 224 43Z"/><path d="M24 46h192v7H24z M35 56h170v8H35z"/><path d="M42 66h17v48H42z M77 66h17v48H77z M112 66h17v48h-17z M147 66h17v48h-17z M182 66h17v48h-17z"/><path d="M31 114h178v5H31z M21 121h198v5H21z M10 128h220v4H10z"/></g>
+      <path d="M120 17l-6 10h7l-4 9 13-14h-8l4-5z" fill="#6d4b24"/>
+    </svg>
+    <h1 id="welcome"><span>Welcome to</span><strong>Olympus</strong></h1>
+    <div class="olympus-rule" aria-hidden="true"><span>◆</span></div>
+    <p class="olympus-intro">Enter the realm of thunder, ancient temples and legendary gods. Discover the stories and powers of 15 Greek gods and goddesses — and find out which one you are most like.</p>
+    <div class="olympus-actions"><a class="button olympus-primary" href="#gods">Explore the Gods <span aria-hidden="true">→</span></a><a class="button secondary olympus-secondary" href="#quiz">Take the personality quiz</a></div>
+    <p class="olympus-facts"><span>15 divine profiles</span><span>5 god statistics</span><span>10 quiz questions</span></p>
+  </div>
+  <div class="olympus-credits" aria-hidden="true"><span>Zeus · King of the gods</span><span>Athena · Goddess of wisdom</span></div>
 </section>
 <section id="quiz" class="quiz" aria-labelledby="quiz-title" hidden>
 <p class="eyebrow">Discover your divine identity</p>
