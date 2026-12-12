@@ -6,6 +6,8 @@
 <title>Greek Gods | Welcome to Olympus</title>
 <style>
 :root{color-scheme:dark;--gold:#f1d18a;--muted:#ced7e5}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#385676,#152238 46%,#090f1c);color:#fff5e4;font-family:Georgia,serif}a{color:var(--gold)}header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,52px);background:#0b1422;border-block:3px double #c7a15b}.brand{font-size:clamp(23px,3vw,32px);font-weight:bold;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:8px}nav a,nav span{border:1px solid #b18a47;border-radius:999px;padding:10px 15px;text-decoration:none;font-size:15px}nav [aria-current=page]{background:#654a24;color:#fff4d0}nav span{border-color:#4a5669;color:#c3cad6}a:focus-visible,button:focus-visible{outline:3px solid #fff0b0;outline-offset:4px}main{max-width:1150px;margin:auto;padding:32px 20px}.hero,.quiz{border:3px double #b18a47;border-radius:12px;overflow:hidden}.hero{position:relative;text-align:center;padding:35px 20px 70px;background:radial-gradient(ellipse at 50% 5%,#778da6,#294763 35%,#111c2d 80%)}.temple{width:min(380px,85%);height:auto;display:block;margin:0 auto 10px}.eyebrow{color:var(--gold);font:bold 12px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}h1{font-size:clamp(36px,7vw,78px);line-height:1.06;color:var(--gold);margin:12px 0;text-shadow:0 3px 12px #0009}.hero p:not(.eyebrow){max-width:620px;margin:16px auto 25px;line-height:1.7;font-size:18px}.button{display:inline-block;padding:14px 24px;border:1px solid #fff0ad;border-radius:999px;background:linear-gradient(#ffe4a1,#c39844);color:#221804;font:bold 16px Georgia,serif;text-decoration:none;cursor:pointer}.button:hover{background:#fff0ba}.quiz{max-width:680px;margin:auto;padding:clamp(20px,5vw,45px);background:#152236}.quiz h1{font-size:clamp(28px,5vw,46px)}progress{display:block;width:100%;height:12px;accent-color:#e7c16e;margin:16px 0 30px}fieldset{border:0;padding:0;margin:0}legend{font-size:clamp(22px,4vw,32px);font-weight:bold;margin-bottom:18px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.answer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;cursor:pointer;min-height:112px;padding:14px 8px;border:2px solid #947747;border-radius:9px;background:#24364e;color:#fff1d5;font:bold 18px Georgia,serif}.answer:hover,.answer[aria-pressed=true]{background:#544224;border-color:#f4d48e}.symbol{width:42px;height:42px;stroke:#f1d18a;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.status{min-height:48px;line-height:1.5;color:var(--muted);margin:22px 0 0}footer{text-align:center;padding:24px 16px;color:var(--muted);font:14px system-ui,sans-serif}[hidden]{display:none!important}@media(max-width:600px){header{justify-content:center}nav{justify-content:center}nav a,nav span{font-size:13px;padding:9px 11px}main{padding:20px 12px}}
+
+.quiz-controls{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:transparent;color:var(--gold);border-color:#b18a47}.secondary:hover{background:#493b26}.answer-icon{font-size:32px;line-height:1.2}.result-symbol{font-size:60px;margin:20px 0 0}.quiz h2{color:var(--gold);font-size:clamp(36px,6vw,60px);margin:8px 0}.quiz h3{color:var(--gold)}#result-description,#top-matches{line-height:1.7}#top-matches li{padding:5px 0}
 </style>
 </head>
 <body>
@@ -15,18 +17,72 @@
 <svg class="temple" viewBox="0 0 400 210" aria-hidden="true"><defs><linearGradient id="marble" x2="0" y2="1"><stop stop-color="#fff2d1"/><stop offset="1" stop-color="#b69b70"/></linearGradient></defs><path fill="#24374b" d="M0 180L70 120 112 151 195 90 250 145 300 108 400 175V210H0Z"/><path fill="#405469" d="M0 200L105 150 164 181 230 147 300 170 400 140V210H0Z"/><g fill="url(#marble)" stroke="#edcf8e" stroke-width="1.5"><path d="M72 70L200 12 328 70Z"/><rect x="81" y="73" width="238" height="12"/><rect x="91" y="86" width="218" height="9"/><rect x="99" y="96" width="202" height="73" fill="#243145"/><path d="M100 94h23v75h-23z M144 94h23v75h-23z M189 94h23v75h-23z M233 94h23v75h-23z M277 94h23v75h-23z"/><rect x="87" y="169" width="226" height="9"/><rect x="76" y="178" width="248" height="9"/><rect x="65" y="187" width="270" height="9"/></g><path d="M350 14l-19 36 17-5-12 35 34-51-19 7 12-22" fill="#fff3bd"/></svg>
 <p class="eyebrow">Myths · Legends · Divine powers</p><h1 id="welcome">Welcome to Olympus</h1><p>Discover the world of 15 Greek gods and goddesses. Explore their stories, compare their powers and discover which god you are most like.</p><a class="button" href="#quiz">Take the personality quiz →</a>
 </section>
-<section id="quiz" class="quiz" aria-labelledby="quiz-title" hidden><p class="eyebrow">Discover your divine identity</p><h1 id="quiz-title">Which Greek God Are You?</h1><p>Question 1 of 10</p><progress value="1" max="10" aria-label="Question 1 of 10"></progress><fieldset><legend>What weapon do you want?</legend><div class="answers">
-<button class="answer" type="button" aria-pressed="false" data-answer="Lightning bolt"><svg class="symbol" viewBox="0 0 44 44" aria-hidden="true"><path d="M26 3L10 25h12l-4 16 17-24H23z" fill="#f1d18a"/></svg>Lightning bolt</button>
-<button class="answer" type="button" aria-pressed="false" data-answer="Trident"><svg class="symbol" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 40V5m-4 5 4-6 4 6M8 7v9q0 10 14 10t14-10V7M5 11l3-5 3 5m22 0 3-5 3 5"/></svg>Trident</button>
-<button class="answer" type="button" aria-pressed="false" data-answer="Bident"><svg class="symbol" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 40V25M10 6v10q0 9 12 9t12-9V6M7 11l3-5 3 5m18 0 3-5 3 5"/></svg>Bident</button>
-<button class="answer" type="button" aria-pressed="false" data-answer="Spear"><svg class="symbol" viewBox="0 0 44 44" aria-hidden="true"><path d="M7 37L30 14m-5 0 12-8-5 13-7-5z"/></svg>Spear</button>
-</div></fieldset><p class="status" role="status" id="quiz-status">Choose an answer. Questions 2–10 are still being created.</p><a href="#home">← Back to Olympus</a></section>
+<section id="quiz" class="quiz" aria-labelledby="quiz-title" hidden>
+<p class="eyebrow">Discover your divine identity</p>
+<h1 id="quiz-title">Which Greek God Are You?</h1>
+<div id="question-panel">
+<p id="question-number">Question 1 of 10</p>
+<progress id="quiz-progress" value="1" max="10" aria-label="Question 1 of 10"></progress>
+<fieldset><legend id="question-text" tabindex="-1">What weapon do you want?</legend><div class="answers" id="quiz-answers"></div></fieldset>
+<p class="status" id="quiz-status" role="status">Choose one answer to continue.</p>
+<div class="quiz-controls"><button class="button secondary" type="button" id="previous" disabled>← Back</button><button class="button" type="button" id="next" disabled>Next question →</button></div>
+</div>
+<div id="result-panel" hidden tabindex="-1">
+<p class="eyebrow">Your closest match</p><div id="result-symbol" class="result-symbol" aria-hidden="true"></div><h2 id="result-name"></h2><p id="result-title"></p><p id="result-description"></p>
+<h3>Your top three matches</h3><ol id="top-matches"></ol><p class="status">Just for fun! Points reflect how many of your answers matched each god. Ties favour the most recent matching answer, then alphabetical order.</p>
+<button type="button" id="restart" class="button">Take the quiz again</button>
+</div>
+<p><a href="#home">← Back to Olympus</a></p></section>
 </main><footer>Greek Gods · A mythology adventure in development</footer>
 <script>
 const home=document.getElementById('home');const quiz=document.getElementById('quiz');
 function showPage(){const isQuiz=location.hash==='#quiz';home.hidden=isQuiz;quiz.hidden=!isQuiz;document.querySelectorAll('nav a').forEach(link=>{if(link.getAttribute('href')===(isQuiz?'#quiz':'#home'))link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});document.title=isQuiz?'Which Greek God Are You? | Greek Gods':'Greek Gods | Welcome to Olympus';}
 window.addEventListener('hashchange',showPage);showPage();
-const answers=document.querySelectorAll('.answer');const status=document.getElementById('quiz-status');answers.forEach(button=>button.addEventListener('click',()=>{answers.forEach(answer=>answer.setAttribute('aria-pressed',String(answer===button)));status.textContent='You chose: '+button.dataset.answer+'. The remaining questions are coming in a future update.';}));
+
+const gods={"Zeus":["⚡","King of the gods","You enjoy taking the lead and bringing bold ideas to life."],"Poseidon":["🔱","God of the sea","You love freedom, adventure and the power of nature."],"Hades":["🌑","God of the underworld","You value independence, loyalty and exploring hidden mysteries."],"Athena":["🦉","Goddess of wisdom","You love solving problems, making plans and thinking things through."],"Ares":["⚔️","God of war","You enjoy challenges, competition and showing courage."],"Apollo":["☀️","God of music and prophecy","You enjoy creativity, learning and sharing your talents."],"Artemis":["🌙","Goddess of the hunt","You love wildlife, independence and exploring the outdoors."],"Hermes":["🪽","Messenger of the gods","You are drawn to quick thinking, travel and discovering new things."],"Aphrodite":["🌹","Goddess of love and beauty","You appreciate friendship, beauty and helping people connect."],"Hera":["🦚","Queen of the gods","You value commitment, teamwork and looking after your group."],"Hephaestus":["⚒️","God of craftsmanship","You enjoy inventing, building and turning ideas into real things."],"Demeter":["🌾","Goddess of the harvest","You enjoy nature, helping things grow and caring for others."],"Dionysus":["🍇","God of theatre and festivities","You enjoy imagination, celebration and bringing fun to a group."],"Hestia":["🔥","Goddess of the hearth","You value kindness, peaceful spaces and making others feel welcome."],"Persephone":["🌸","Queen of the underworld","You are drawn to change, new beginnings and the mysteries of nature."]};
+const questions=[["What weapon do you want?",[["Lightning bolt","⚡","Zeus"],["Trident","🔱","Poseidon"],["Bident","🌑","Hades"],["Spear","⚔️","Athena Ares"]]],["Where would you build your temple?",[["On a mountain above the clouds","🏔️","Zeus Hera Apollo Athena"],["Beside the sea or deep in a forest","🌊","Poseidon Artemis Hermes Demeter"],["In a secret cave or underground kingdom","🌌","Hades Persephone Hephaestus"],["In a welcoming city full of life","🏛️","Aphrodite Dionysus Hestia Ares"]]],["What would you do at the ancient Greek games?",[["Enter a sporting contest","🏅","Ares Artemis Poseidon Hermes"],["Plan the perfect winning strategy","📜","Athena Zeus Hera Hades"],["Perform music or a play","🎭","Apollo Dionysus Aphrodite Persephone"],["Make prizes or prepare a feast","🏺","Hephaestus Demeter Hestia"]]],["Which magical ability would you choose?",[["Control the forces of nature","🌩️","Zeus Poseidon Demeter Artemis"],["Create amazing objects or solve mysteries","✨","Hephaestus Athena Hades Hermes"],["Inspire people through art and imagination","🎵","Apollo Aphrodite Dionysus"],["Protect others and help them flourish","🛡️","Hera Hestia Persephone Ares"]]],["Your friends need help on a quest. What do you do?",[["Lead the way into the unknown","🧭","Zeus Ares Poseidon Artemis"],["Work out the best plan","🗺️","Athena Hephaestus Hades Apollo"],["Keep everyone together and encouraged","🤝","Hera Aphrodite Hestia Demeter"],["Find a surprising new route","🪽","Hermes Dionysus Persephone"]]],["Which gift would you bring to a festival on Olympus?",[["A beautifully crafted sculpture","🏺","Hephaestus Athena Aphrodite"],["A song, story or performance","🎶","Apollo Hermes Dionysus"],["Flowers, fruit and delicious food","🌻","Demeter Persephone Hestia Artemis"],["A grand prize for the competition","🏆","Zeus Hera Poseidon Ares Hades"]]],["What would your ideal day in ancient Greece involve?",[["Exploring islands and wild landscapes","⛵","Poseidon Artemis Hermes Persephone"],["Reading, building or discovering secrets","📚","Athena Hephaestus Hades"],["A grand festival with music and friends","🎉","Dionysus Apollo Aphrodite Hera"],["Looking after your home or practising a skill","🌿","Hestia Demeter Ares Zeus"]]],["Which quality matters most to you?",[["Courage and determination","⭐","Ares Zeus Poseidon"],["Wisdom and imagination","💡","Athena Apollo Hephaestus Hermes"],["Kindness and loyalty","💛","Hestia Hera Aphrodite Demeter"],["Freedom and being yourself","🌙","Artemis Hades Dionysus Persephone"]]],["What would you add to your mythical kingdom?",[["A magnificent palace and meeting hall","🏛️","Zeus Hera Ares"],["A library, workshop and observatory","🔭","Athena Hephaestus Apollo Hades"],["Wild forests, gardens and waterways","🌳","Artemis Poseidon Demeter Persephone"],["A theatre, market and welcoming homes","🎭","Dionysus Hermes Aphrodite Hestia"]]],["What would you most like to be remembered for?",[["Inspiring others to achieve great things","👑","Zeus Hera Ares Apollo"],["Discovering new places and hidden knowledge","🧭","Hermes Artemis Hades Poseidon"],["Creating something extraordinary","⚒️","Hephaestus Athena Dionysus Aphrodite"],["Making the world a kinder, greener place","🌱","Hestia Demeter Persephone"]]]];
+const firstIcons=["<svg class=\"symbol\" viewBox=\"0 0 44 44\" aria-hidden=\"true\"><path d=\"M26 3L10 25h12l-4 16 17-24H23z\" fill=\"#f1d18a\"/></svg>","<svg class=\"symbol\" viewBox=\"0 0 44 44\" aria-hidden=\"true\"><path d=\"M22 40V5m-4 5 4-6 4 6M8 7v9q0 10 14 10t14-10V7M5 11l3-5 3 5m22 0 3-5 3 5\"/></svg>","<svg class=\"symbol\" viewBox=\"0 0 44 44\" aria-hidden=\"true\"><path d=\"M22 40V25M10 6v10q0 9 12 9t12-9V6M7 11l3-5 3 5m18 0 3-5 3 5\"/></svg>","<svg class=\"symbol\" viewBox=\"0 0 44 44\" aria-hidden=\"true\"><path d=\"M7 37L30 14m-5 0 12-8-5 13-7-5z\"/></svg>"];
+const picks=Array(questions.length).fill(null);
+let current=0;
+const get=id=>document.getElementById(id);
+const panel=get('question-panel'),result=get('result-panel'),answerBox=get('quiz-answers'),next=get('next'),previous=get('previous');
+function rank(picks){
+ const names=Object.keys(gods); const scores=Object.fromEntries(names.map(n=>[n,0]));
+ const recent=Object.fromEntries(names.map(n=>[n,-1]));
+ picks.forEach((pick,i)=>questions[i][1][pick][2].split(" ").forEach(n=>{scores[n]++;recent[n]=i;}));
+ return names.slice().sort((a,b)=>scores[b]-scores[a]||recent[b]-recent[a]||a.localeCompare(b)).map(n=>[n,scores[n]]);
+}
+function renderQuestion(focus=false){
+ panel.hidden=false;result.hidden=true;
+ const q=questions[current];
+ const label='Question '+(current+1)+' of '+questions.length;
+ get('question-number').textContent=label;get('quiz-progress').value=current+1;get('quiz-progress').setAttribute('aria-label',label);
+ get('question-text').textContent=q[0];answerBox.replaceChildren();
+ q[1].forEach((option,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='answer';b.setAttribute('aria-pressed',String(picks[current]===i));
+  const icon=document.createElement('span');icon.className='answer-icon';icon.setAttribute('aria-hidden','true');
+  if(current===0)icon.innerHTML=firstIcons[i];else icon.textContent=option[1];
+  b.append(icon,document.createTextNode(option[0]));
+  b.addEventListener('click',()=>{picks[current]=i;Array.from(answerBox.children).forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));next.disabled=false;get('quiz-status').textContent='Selected: '+option[0];});
+  answerBox.append(b);
+ });
+ previous.disabled=current===0;next.disabled=picks[current]===null;next.textContent=current===questions.length-1?'Reveal my god →':'Next question →';
+ get('quiz-status').textContent=picks[current]===null?'Choose one answer to continue.':'Selected: '+q[1][picks[current]][0];
+ if(focus)get('question-text').focus();
+}
+function showResult(){
+ if(picks.some(p=>p===null))return;
+ const matches=rank(picks);const name=matches[0][0];const info=gods[name];
+ panel.hidden=true;result.hidden=false;
+ get('result-symbol').textContent=info[0];get('result-name').textContent=name;get('result-title').textContent=info[1];get('result-description').textContent=info[2];
+ const list=get('top-matches');list.replaceChildren();
+ matches.slice(0,3).forEach(([n,score])=>{const li=document.createElement('li');li.textContent=n+' — '+score+' matching '+(score===1?'answer':'answers');list.append(li);});
+ result.focus();
+}
+ next.addEventListener('click',()=>{if(picks[current]===null)return;if(current===questions.length-1)showResult();else{current++;renderQuestion(true);}});
+ previous.addEventListener('click',()=>{if(current>0){current--;renderQuestion(true);}});
+ get('restart').addEventListener('click',()=>{picks.fill(null);current=0;renderQuestion(true);});
+ renderQuestion();
 </script>
 </body>
 </html>
