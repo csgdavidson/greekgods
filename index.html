@@ -50,10 +50,54 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 @media(max-width:950px){.olympus-portrait{width:51%}.olympus-atmosphere{background:linear-gradient(0deg,#08121f 0%,#0b172825 45%,#09142144),radial-gradient(ellipse at 50% 55%,#091421ef 5%,#091421a8 40%,transparent 75%)}.olympus-content{max-width:570px}}
 @media(max-width:600px){header{padding:14px 10px;gap:12px}nav{gap:6px}nav a,nav span{font-size:12px;padding:8px 10px}main:has(#home:not([hidden])){padding:15px 8px}.olympus-hero{min-height:660px;padding:220px 14px 38px;display:block}.olympus-portrait{top:0;bottom:auto;height:300px;width:55%;background-position:50% 16%;mask-image:linear-gradient(to bottom,#000 50%,transparent 100%)}.olympus-atmosphere{background:linear-gradient(0deg,#091421 0%,#091421 52%,#09142122 88%,transparent 100%)}.olympus-content{max-width:420px}.olympus-temple{width:65px;margin:0 auto 8px}.olympus-kicker{font-size:10px;letter-spacing:.14em}.olympus-content h1 span{font-size:25px}.olympus-content h1 strong{font-size:clamp(39px,12vw,65px)}.olympus-rule{margin:10px auto;height:14px}.olympus-hero .olympus-intro{font-size:16px;line-height:1.6;margin-bottom:20px}.olympus-actions{gap:9px;flex-direction:column}.olympus-actions .button{width:100%;max-width:310px}.olympus-hero .olympus-facts{font-size:11px;gap:7px 12px;margin-top:20px}.olympus-facts span+span::before{margin-right:8px}.olympus-credits{display:none}}
 
+
+/* Legendary card collection */
+.legendary-page{max-width:1180px;margin:auto}
+.legendary-page h1{font-size:clamp(36px,6vw,64px)}
+.collection-summary{display:flex;align-items:center;gap:24px;flex-wrap:wrap;border:1px solid #97773f;border-radius:12px;background:#121f32;padding:18px 22px;margin:22px 0 12px}
+.collection-summary strong{display:block;color:#ffe2a0;font-size:30px}.collection-summary span{font-size:14px;color:#dce2ed}
+.collection-summary progress{flex:1;min-width:140px;margin:0}
+.collection-note{line-height:1.6;color:#d3dcea;font-size:15px;max-width:750px}
+.collection-tools{display:flex;align-items:center;gap:12px;margin:20px 0;color:#e7c880}
+.collection-tools select{background:#162338;color:#fff2d4;padding:10px 16px;border:1px solid #9a7b43;border-radius:8px;font-size:16px}
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.legend-card{background:linear-gradient(145deg,#2c2541,#101a2c 58%);border:2px solid var(--legend-color);border-radius:13px;overflow:hidden;box-shadow:0 7px 22px #0005;min-width:0;display:flex;flex-direction:column}
+.legend-visual{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;border-bottom:2px solid var(--legend-color);background:#142135}
+.legend-visual .portrait-frame{height:100%;aspect-ratio:auto;border:0}
+.legend-visual .god-portrait{object-position:50% 24%}
+.legend-aura{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 35%,var(--legend-color) 100%);mix-blend-mode:screen;opacity:.28;animation:legend-pulse 3.6s ease-in-out infinite alternate}
+.legend-effect{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.85}
+.legend-effect i{position:absolute;bottom:var(--y);left:var(--x);display:block;font-style:normal;font-size:var(--s);color:var(--legend-light);text-shadow:0 0 12px var(--legend-color),0 0 22px var(--legend-color);animation:legend-rise var(--t) ease-in-out infinite;animation-delay:var(--d)}
+.legend-effect.waves{background:repeating-linear-gradient(168deg,transparent 0 22px,#7be8ff44 25px,transparent 32px);mask-image:linear-gradient(transparent 25%,#000 90%);animation:legend-wave 5s linear infinite}
+.legend-effect.wind{background:repeating-linear-gradient(135deg,transparent 0 65px,#fff4c555 68px,transparent 73px);animation:legend-wave 4s linear infinite}
+.legend-effect.rainbow{background:conic-gradient(from 90deg at 50% 50%,#c1b8ff44,#ffe6a533,#b9ffe944,#c1b8ff44);animation:legend-pulse 4s ease-in-out infinite alternate}
+.legend-effect.sun{background:radial-gradient(ellipse at 50% 24%,#fffbd788,transparent 48%);animation:legend-pulse 3s ease-in-out infinite alternate}
+.legend-effect.moon{background:radial-gradient(ellipse at 70% 12%,#eaf4ff99,transparent 55%);animation:legend-pulse 5s ease-in-out infinite alternate}
+.legend-ribbon{position:absolute;top:9px;left:9px;right:9px;text-align:center;padding:6px;background:#0a1220da;border:1px solid var(--legend-color);color:var(--legend-light);font:bold 10px system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.legend-body{padding:16px;flex:1;display:flex;flex-direction:column}
+.legend-body h2{font-size:25px;color:var(--legend-light);margin:0 0 4px}.legend-title{font-size:15px;color:#f1d5a1;margin:0 0 10px;line-height:1.4}
+.legend-challenge{font-size:14px;color:#e3e9f4;line-height:1.55;flex:1;margin:10px 0}
+.legend-state{font:bold 11px system-ui,sans-serif;letter-spacing:.05em;color:#d5dce9}
+.legend-body .button{width:100%;margin-top:12px;padding:11px 14px}
+.legend-card progress{height:8px;margin:10px 0 4px}
+#legend-dialog{width:min(92vw,760px);max-height:90vh;overflow:auto;border:2px solid #bc9657;border-radius:14px;background:#101d2f;color:#fff3de;padding:20px}
+#legend-dialog::backdrop{background:#02060bdc}
+#legend-dialog h2{color:var(--gold);font-size:32px;margin:4px 0}
+.legend-preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin:15px 0}
+.legend-preview-grid .legend-visual{border:2px solid var(--legend-color);border-radius:10px}
+.legend-preview-grid p{line-height:1.6}
+#legend-dialog form{display:flex;justify-content:flex-end}
+@keyframes legend-pulse{from{opacity:.18}to{opacity:.65}}
+@keyframes legend-rise{0%,100%{transform:translate(0,12px) rotate(0deg);opacity:.35}50%{transform:translate(8px,-25px) rotate(18deg);opacity:1}}
+@keyframes legend-wave{0%{transform:translateY(15px)}100%{transform:translateY(-15px)}}
+@media(max-width:600px){.legend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.legend-body{padding:10px}.legend-body h2{font-size:22px}.legend-preview-grid{grid-template-columns:1fr}.legend-preview-grid .legend-visual{max-width:300px;width:100%;margin:auto}.legend-ribbon{font-size:9px;letter-spacing:.08em}}
+@media(max-width:350px){.legend-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.legend-effect,.legend-effect i,.legend-aura{animation:none!important}}
+
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><span>Battle of the Gods · soon</span><span>Rankings · soon</span><span>Divine Collection · soon</span></nav></header>
+<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><span>Battle of the Gods · soon</span><span>Rankings · soon</span><a href="#collection">Divine Collection</a></nav></header>
 <main>
 <section id="home" class="hero olympus-hero" aria-labelledby="welcome">
   <div class="olympus-scene" aria-hidden="true">
@@ -97,6 +141,15 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <p class="eyebrow">The divine pantheon · 15 characters</p><h1 id="catalogue-title">Meet the Gods</h1><p class="catalogue-intro">From the heights of Olympus to the depths of the underworld, discover the stories, symbols and powers of the Greek gods. Choose a card to reveal its full profile.</p><div id="god-grid" class="god-grid"></div><p class="game-note">The scores are our own mythology-inspired game ratings, not historical measurements. God Rating is the rounded average of Power, Attack, Defence and Speed.</p></section>
 <section id="god-profile" class="profile" aria-labelledby="profile-name" hidden>
 <a href="#gods">← All 15 gods</a><div id="profile-content"></div><div id="profile-nav" class="profile-nav"></div></section>
+<section id="divine-collection" class="legendary-page" aria-labelledby="collection-title" hidden>
+<p class="eyebrow">The vault of Olympus</p><h1 id="collection-title">Divine Collection</h1>
+<p class="catalogue-intro">Discover the 15 legendary editions. Each has its own animated divine power and the same statistics as its original card. Complete its challenge in Divine Duel to earn it.</p>
+<div class="collection-summary"><div><strong id="legend-count">0 / 15</strong><span>Legendary cards collected</span></div><progress id="legend-progress" value="0" max="15" aria-label="Legendary cards collected"></progress></div>
+<p class="collection-note">The vault is open for previews. Unlocking begins when Divine Duel is available. Your collection will be saved in this browser; no account is needed.</p>
+<div class="collection-tools"><label for="legend-filter">Show</label><select id="legend-filter"><option value="all">All cards</option><option value="locked">Locked</option><option value="unlocked">Unlocked</option></select></div>
+<div class="legend-grid" id="legend-grid"></div>
+<dialog id="legend-dialog" aria-labelledby="legend-dialog-title"><div id="legend-preview"></div><form method="dialog"><button class="button" type="submit">Close preview</button></form></dialog>
+</section>
 </main><footer>Greek Gods · A mythology adventure in development</footer>
 <script>
 const home=document.getElementById('home');const quiz=document.getElementById('quiz');
@@ -119,14 +172,57 @@ function renderGod(g){
  document.getElementById('profile-content').innerHTML='<p class="eyebrow">Divine dossier · '+(index+1)+' of 15</p><h1 id="profile-name" tabindex="-1">'+safe(g.name)+'</h1><p class="catalogue-intro">'+safe(g.title)+'</p><div class="profile-layout"><div class="profile-card">'+godArtwork(g,true)+'<h2 style="margin-top:20px">Divine statistics</h2>'+statLabels.map((label,i)=>'<div class="stat-row"><span>'+label+'</span><strong>'+values[i]+'/100</strong><div class="stat-track" aria-hidden="true"><div class="stat-fill" style="width:'+values[i]+'%"></div></div></div>').join('')+'<p class="game-note">Game ratings inspired by Greek mythology. God Rating is calculated automatically.</p></div><article class="profile-info"><h2>Who is '+safe(g.name)+'?</h2><p>'+safe(g.story)+'</p><h2>Divine powers and profile</h2><dl>'+[['Signature object',g.item],['Symbols',g.signs],['Powers and strengths',g.strength],['Challenges and weaknesses',g.weakness],['Family and relationships',g.family],['Famous myth',g.myth],['Home battle arena (game)',g.arena]].map(([k,v])=>'<dt>'+safe(k)+'</dt><dd>'+safe(v)+'</dd>').join('')+'</dl></article></div>';
  document.getElementById('profile-nav').innerHTML='<a class="button secondary" href="#god/'+slug(catalogueData[(index+14)%15])+'">← '+safe(catalogueData[(index+14)%15].name)+'</a><a class="button secondary" href="#god/'+slug(catalogueData[(index+1)%15])+'">'+safe(catalogueData[(index+1)%15].name)+' →</a>';
 }
+
+const legendaryData=[["Zeus","King of Olympus","Golden lightning","lightning","#ffdc75","#fff5c6","Win 3 games on Olympian difficulty.","olympianWins",3],["Poseidon","Lord of the Oceans","Swirling tidal waves","waves","#1eb7e6","#b9fff9","Win 10 rounds using Power.","powerWins",10],["Hades","Emperor of Shadows","Purple spectral flames","flames","#8749ce","#e4b4ff","Win a five-card duel without losing or drawing a round.","perfectWins",1],["Athena","Divine Wisdom","Glowing golden runes","runes","#ca9d43","#fff1b2","Win 5 games on God difficulty.","godWins",5],["Ares","Eternal Warrior","Crimson fire","flames","#d53b25","#ffba69","Win 10 rounds using Attack.","attackWins",10],["Apollo","Solar Ascension","Radiant sunlight","sun","#df9e26","#fff7ba","Win 15 rounds using God Rating.","ratingWins",15],["Artemis","Lunar Huntress","Silver moonlight","moon","#7798c9","#e8f9ff","Win 3 Champion Mode games.","championWins",3],["Hermes","Celestial Messenger","Golden wind trails","wind","#c4a76b","#fff5c7","Win 10 rounds using Speed.","speedWins",10],["Aphrodite","Eternal Beauty","Floating rose petals","petals","#dc6c9d","#ffe0ee","Win 5 Random Deck games.","randomWins",5],["Hera","Queen of Olympus","Rainbow celestial energy","rainbow","#9b82ef","#fff0dc","Win 5 Build Your Deck games.","deckWins",5],["Hephaestus","Master of the Divine Forge","Flowing molten gold","flames","#ed742d","#ffdf8c","Win 10 rounds using Defence.","defenceWins",10],["Demeter","Mother of Nature","Growing vines and golden leaves","leaves","#84a84f","#e5ed9c","Win 10 games in any mode.","totalWins",10],["Dionysus","Lord of Celebration","Purple and golden sparks","sparks","#b26cda","#ffd87e","Win 3 games on Demigod difficulty.","demigodWins",3],["Hestia","Eternal Flame","Glowing sacred fire","flames","#f08b42","#fff0ac","Win 3 games on Mortal difficulty.","mortalWins",3],["Persephone","Queen of Two Worlds","Blossoms and shadows","petals","#ba699d","#f9d3ff","Win 25 rounds across all game modes.","totalRoundsWon",25]].map(([name,title,effect,kind,color,light,challenge,key,target])=>({name,title,effect,kind,color,light,challenge,key,target}));
+const legendCollection=document.getElementById('divine-collection');
+const legendStorageKey='greekgods.duelAchievements.v1';
+const legendKeys=new Set(legendaryData.map(l=>l.key));
+function readLegendProgress(){
+ try{const value=JSON.parse(localStorage.getItem(legendStorageKey)||'{}');return Object.fromEntries([...legendKeys].map(key=>[key,Number.isSafeInteger(value?.[key])&&value[key]>=0?value[key]:0]));}
+ catch{return Object.fromEntries([...legendKeys].map(key=>[key,0]));}
+}
+// Game integration: use only for completed, validated game achievements.
+function recordDuelAchievements(increments){
+ const progress=readLegendProgress();
+ for(const key of legendKeys){if(Number.isSafeInteger(increments?.[key])&&increments[key]>0)progress[key]=Math.min(Number.MAX_SAFE_INTEGER,progress[key]+increments[key]);}
+ try{localStorage.setItem(legendStorageKey,JSON.stringify(progress));}catch{return false;}
+ if(!legendCollection.hidden)renderLegendCollection();
+ return true;
+}
+function legendVisual(g,l){
+ const particles={lightning:'ϟ',waves:'≈',flames:'✦',runes:'◇',sun:'✧',moon:'☾',wind:'∿',petals:'❀',rainbow:'✧',leaves:'❧',sparks:'✦'};
+ const effect=Array.from({length:7},(_,i)=>'<i style="--x:'+((i*37+12)%91)+'%;--y:'+((i*19+9)%76)+'%;--s:'+(15+i%3*7)+'px;--t:'+(3.4+i*.45)+'s;--d:-'+(i*.72)+'s">'+particles[l.kind]+'</i>').join('');
+ return '<div class="legend-visual" style="--legend-color:'+l.color+';--legend-light:'+l.light+'">'+godArtwork(g)+'<div class="legend-aura" aria-hidden="true"></div><div class="legend-effect '+l.kind+'" aria-hidden="true">'+effect+'</div><span class="legend-ribbon">✧ Legendary ✧</span></div>';
+}
+function renderLegendCollection(){
+ const progress=readLegendProgress(),collected=legendaryData.filter(l=>progress[l.key]>=l.target).length;
+ document.getElementById('legend-count').textContent=collected+' / 15';
+ document.getElementById('legend-progress').value=collected;
+ const filter=document.getElementById('legend-filter').value;
+ const visible=legendaryData.filter(l=>filter==='all'||(filter==='unlocked')===(progress[l.key]>=l.target));
+ document.getElementById('legend-grid').innerHTML=visible.length?visible.map(l=>{
+  const g=catalogueData.find(g=>g.name===l.name),n=Math.min(progress[l.key],l.target),unlocked=n===l.target;
+  return '<article class="legend-card" style="--legend-color:'+l.color+';--legend-light:'+l.light+'">'+legendVisual(g,l)+'<div class="legend-body"><h2>'+safe(g.name)+'</h2><p class="legend-title">'+safe(l.title)+'</p><div class="legend-state">'+(unlocked?'✧ UNLOCKED':'🔒 LOCKED')+' · Rating '+godRating(g)+'</div><p class="legend-challenge">'+safe(l.challenge)+'</p><progress value="'+n+'" max="'+l.target+'" aria-label="'+safe(g.name)+' challenge progress"></progress><small>'+n+' / '+l.target+'</small><button class="button secondary" type="button" data-legend="'+slug(g)+'">Preview card</button></div></article>';
+ }).join(''):'<p class="catalogue-intro">No cards in this category yet. Choose All cards to explore the vault.</p>';
+}
+const legendDialog=document.getElementById('legend-dialog');
+document.getElementById('legend-filter').addEventListener('change',renderLegendCollection);
+document.getElementById('legend-grid').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-legend]');if(!button)return;
+ const g=catalogueData.find(g=>slug(g)===button.dataset.legend);const l=legendaryData.find(l=>l.name===g?.name);if(!g||!l)return;
+ const progress=readLegendProgress(),n=Math.min(progress[l.key],l.target);
+ document.getElementById('legend-preview').innerHTML='<div class="legend-preview-grid" style="--legend-color:'+l.color+';--legend-light:'+l.light+'">'+legendVisual(g,l)+'<div><p class="eyebrow">Legendary edition · '+(n===l.target?'Unlocked':'Locked preview')+'</p><h2 id="legend-dialog-title">'+safe(g.name)+'</h2><p class="legend-title">'+safe(l.title)+'</p><p>'+safe(l.effect)+'</p>'+statLabels.map((label,i)=>'<div class="stat-row"><span>'+label+'</span><strong>'+([...g.stats,godRating(g)][i])+'/100</strong></div>').join('')+'<p><strong>Unlock challenge:</strong> '+safe(l.challenge)+'</p><p>Progress: '+n+' / '+l.target+'</p><p class="game-note">Legendary and standard cards have identical statistics.</p></div></div>';
+ legendDialog.showModal();
+});
+
 function showPage(){
  const hash=location.hash;const selected=hash.startsWith('#god/')?catalogueData.find(g=>slug(g)===hash.slice(5)):null;
- const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
- home.hidden=isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;
+ const isCollection=hash==='#collection';const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
+ home.hidden=isCollection||isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;legendCollection.hidden=!isCollection;if(isCollection)renderLegendCollection();else if(legendDialog.open)legendDialog.close();
  if(selected)renderGod(selected);
- const active=isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
+ const active=isCollection?'#collection':isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
  document.querySelectorAll('nav a').forEach(link=>{if(link.getAttribute('href')===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- document.title=(selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
+ document.title=(isCollection?'Divine Collection':selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
 }
 window.addEventListener('hashchange',()=>{showPage();window.scrollTo(0,0);});showPage();
 
