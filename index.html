@@ -104,10 +104,13 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 
 .compare-page{max-width:1080px;margin:auto}.compare-page h1{font-size:clamp(36px,6vw,68px)}.compare-pickers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;background:#132136;border:1px solid #a88449;border-radius:12px;padding:18px;margin:22px 0}.compare-pickers label{display:block;color:#f3d28e;font-weight:bold;margin:0 0 8px}.compare-pickers select{width:100%;padding:12px;background:#0d192b;border:1px solid #ba9757;border-radius:8px;color:#fff3d9;font:16px Georgia,serif}.compare-pickers .compare-edition{font:14px/1.5 system-ui,sans-serif;margin:10px 0 0;color:#e6d8ba}.compare-edition input{accent-color:#edc774}.compare-edition small{display:block;font-size:12px;color:#c8d1df;margin-left:20px}.compare-swap{padding:9px 13px}.compare-arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;max-width:760px;margin:0 auto}.compare-card{border:2px solid var(--compare-color);border-radius:12px;overflow:hidden;background:#132137;min-width:0;text-align:center;align-self:stretch;box-shadow:0 7px 26px #0006}.compare-card .portrait-frame,.compare-card .legend-visual{aspect-ratio:4/4.5;min-height:0;border:0}.compare-card .legend-visual .portrait-frame{aspect-ratio:auto}.compare-card .compare-card-title{padding:12px}.compare-card h2{color:var(--compare-color);font-size:clamp(21px,4vw,32px);margin:0 0 5px}.compare-card a{font-size:14px}.compare-card p{margin:6px 0 0;font-size:13px;color:#dce2ed}.compare-vs{color:#efcc82;font-size:clamp(16px,3vw,28px);font-weight:bold}.compare-verdict{margin:20px 0;text-align:center;border:1px solid #b08b4b;border-radius:12px;background:linear-gradient(140deg,#3f3020,#152338);padding:20px;line-height:1.6}.compare-verdict strong{display:block;color:#ffdfa0;font-size:clamp(23px,4vw,36px)}.compare-verdict span{display:block;color:#e1e8f2}.compare-breakdown{background:#111f32;border:1px solid #997c47;border-radius:12px;padding:clamp(12px,3vw,26px)}.compare-breakdown h2{color:#f7d794;margin:0 0 20px}.compare-stat{margin:0 0 18px}.compare-stat:last-child{margin-bottom:0}.compare-stat-label{text-align:center;color:#f3d28e;font-weight:bold;font-size:15px;margin:0 0 7px}.compare-stat-line{display:grid;grid-template-columns:minmax(0,1fr) 52px 14px 52px minmax(0,1fr);align-items:center;gap:7px}.compare-track{height:12px;background:#34445a;border-radius:8px;overflow:hidden;display:flex}.compare-track.left{justify-content:flex-end}.compare-fill{height:100%;border-radius:8px;background:var(--compare-color)}.compare-num{font-size:21px;text-align:center;color:#f5f1e7;font-weight:bold;padding:4px 0;border:1px solid transparent;border-radius:5px}.compare-num.winner{color:#fff1bd;border-color:#d9b65f;background:#4e3b21}.compare-divider{text-align:center;color:#c3a873}.compare-stat-result{text-align:center;font:12px/1.4 system-ui,sans-serif;color:#d6dfeb;margin:6px 0 0}@media(max-width:600px){.compare-pickers{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px}.compare-swap{grid-row:2;grid-column:1/-1;justify-self:center}.compare-arena{gap:6px}.compare-card .compare-card-title{padding:8px 4px}.compare-card a,.compare-card p{font-size:12px}.compare-stat-line{grid-template-columns:minmax(0,1fr) 37px 9px 37px minmax(0,1fr);gap:4px}.compare-num{font-size:17px}.compare-track{height:10px}}
 
+
+.sim-page{max-width:1080px;margin:auto}.sim-page h1{font-size:clamp(36px,6vw,68px)}.sim-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.sim-selects label{display:block;color:#ffe0a0;font-weight:bold;margin-bottom:8px}.sim-selects select{width:100%;padding:12px;border:1px solid #ba9757;border-radius:8px;background:#101c2d;color:#fff3d9;font:16px Georgia,serif}.sim-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;margin:18px 0;background:#182940;border:1px solid #ac884a;border-radius:10px;color:#ffe1a0}.sim-arena .portrait-frame,.sim-arena .legend-visual{aspect-ratio:5/4;min-height:0}.sim-arena .legend-visual .portrait-frame{aspect-ratio:auto}.sim-vitals{padding:12px;display:grid;gap:8px}.sim-meter-label{display:flex;justify-content:space-between;gap:6px;font: bold 13px system-ui,sans-serif;color:#ffe1a0}.sim-vitals progress{height:12px;margin:0;accent-color:#87ce83}.sim-vitals .sim-energy{accent-color:#c39cff}.sim-vitals p{font-size:12px;margin:0;color:#e5dfd3}.sim-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.sim-move{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;background:#24354e;border:1px solid #aa8748;border-radius:9px;padding:13px;color:#fff0cb;cursor:pointer;font:16px Georgia,serif}.sim-move:hover:not(:disabled){background:#614922}.sim-move small{font:12px/1.5 system-ui,sans-serif;color:#e1e7f0}.sim-move:disabled{opacity:.55;cursor:not-allowed}.sim-move.ultimate{border:2px solid #f0ce84;background:linear-gradient(140deg,#64482c,#2a253b)}.sim-log{padding-left:25px;line-height:1.6;color:#e7edf5;max-height:280px;overflow:auto}.sim-log li{margin-bottom:10px}.sim-page #sim-status{line-height:1.6;color:#e4eaf2}@media(max-width:600px){.sim-selects,.sim-moves{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sim-selects select{padding:9px 5px;font-size:14px}.sim-move{padding:10px}.sim-vitals{padding:8px}.sim-meter-label{font-size:11px}}
+
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><a href="#duel">Battle of the Gods</a><a href="#rankings">Rankings</a><a href="#compare">Compare Gods</a><a href="#collection">Divine Collection</a></nav></header>
+<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><a href="#duel">Divine Duel</a><a href="#battle">Battle Simulator</a><a href="#rankings">Rankings</a><a href="#compare">Compare Gods</a><a href="#collection">Divine Collection</a></nav></header>
 <main>
 <section id="home" class="hero olympus-hero" aria-labelledby="welcome">
   <div class="olympus-scene" aria-hidden="true">
@@ -202,6 +205,13 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <div class="compare-breakdown"><h2>Divine statistics</h2><div id="compare-stat-list"></div></div>
 <p class="game-note">The verdict counts how many of the five game statistics each god wins. Equal scores count as draws. God Rating is the rounded average of the four main statistics, not an independent power. Legendary editions add +5 to each score (maximum 105) and must be unlocked in Divine Duel. This comparison does not predict the result of a real duel.</p>
 <div class="rank-actions"><a class="button" href="#duel">Play Divine Duel →</a><a class="button secondary" href="#rankings">View all rankings</a><a class="button secondary" href="#collection">Unlock legendary cards</a></div>
+</section>
+<section id="battle-simulator" class="sim-page" aria-labelledby="sim-title" hidden>
+<p class="eyebrow">Battle of the Gods · Turn-based arena</p><h1 id="sim-title">Battle Simulator</h1><p class="catalogue-intro">Choose your god, challenge the AI and master your divine powers. Every god has two special abilities and one ultimate.</p>
+<div id="sim-setup" class="duel-panel"><h2>Prepare for battle</h2><form id="sim-form"><div class="sim-selects"><div><label for="sim-player">Your god</label><select id="sim-player"></select></div><div><label for="sim-enemy">Opponent</label><select id="sim-enemy"></select></div><div><label for="sim-arena">Arena</label><select id="sim-arena"></select></div><div><label for="sim-difficulty">AI difficulty</label><select id="sim-difficulty"><option value="mortal">Mortal</option><option value="demigod">Demigod</option><option value="god">God</option><option value="olympian">Olympian</option></select></div></div><p id="sim-setup-note" class="game-note" role="status"></p><button class="button" type="submit">Enter the battle arena →</button></form>
+<details class="duel-rules"><summary>Battle rules</summary><p>Both gods start with 100 HP and 4 divine energy (maximum 10). Gain 2 energy each turn after the first. Both choose an action; protective effects apply first, then attacks resolve in Speed order. Defend reduces incoming damage by 60%; Dodge has a 70% chance to evade. Special powers spend energy and have cooldowns. Ultimates cost 7 energy and can be used once. Home arenas boost outgoing damage by 10%, including both gods if they share an arena. Your unlocked Legendary cards have +5 stats; the AI uses standard editions. Reduce the enemy to 0 HP to win, or lead on HP after 30 turns. A tie is a draw. Divine Duel unlock challenges remain separate.</p></details></div>
+<div id="sim-match" hidden><div class="sim-banner"><strong id="sim-arena-title"></strong><span id="sim-turn"></span></div><div class="duel-arena sim-arena"><article id="sim-player-card" class="duel-card"></article><div class="duel-versus" aria-hidden="true">VS</div><article id="sim-enemy-card" class="duel-card"></article></div><div class="duel-panel"><h2>Choose your next move</h2><p id="sim-status" role="status" aria-live="polite"></p><div id="sim-moves" class="sim-moves"></div><div class="duel-actions"><button id="sim-quit" type="button" class="button secondary">Leave battle</button></div></div><div class="duel-panel"><h2>Battle history</h2><ol id="sim-log" class="sim-log" reversed></ol></div></div>
+<div id="sim-result" class="duel-panel duel-result" hidden tabindex="-1"><p class="eyebrow">The verdict of the arena</p><h2 id="sim-result-title"></h2><p id="sim-result-text"></p><div class="duel-actions"><button class="button" type="button" id="sim-replay">Battle again</button><a class="button secondary" href="#duel">Play Divine Duel</a></div></div>
 </section>
 </main><footer>Greek Gods · A mythology adventure in development</footer>
 <script>
@@ -435,14 +445,111 @@ ce('compare-swap').addEventListener('click',()=>{
  [left.value,right.value]=[right.value,left.value];[a.checked,b.checked]=[b.checked,a.checked];renderCompare();
 });
 
+
+const simPage=document.getElementById('battle-simulator'),se=id=>document.getElementById(id);
+const simAbilities=Object.fromEntries([["Zeus",["Thunderbolt",3,2,10,0,0,0],["Storm Shield",3,3,0,8,0.7,0],["Wrath of Olympus",7,0,23,0,0,0]],["Poseidon",["Tidal Surge",3,2,11,0,0,0],["Ocean's Embrace",3,3,0,13,0.45,0],["Worldbreaker Wave",7,0,22,0,0,2]],["Hades",["Shadow Strike",3,2,9,0,0,2],["Veil of the Dead",3,3,0,7,0.8,0],["Underworld Eclipse",7,0,22,0,0,3]],["Athena",["Strategic Spear",3,2,8,0,0.25,0],["Aegis of Wisdom",3,3,0,8,0.85,0],["Perfect Strategy",7,0,17,0,0.55,0]],["Ares",["Crimson Assault",3,2,13,0,0,0],["Warrior's Resolve",3,3,0,12,0.5,0],["Fury of War",7,0,26,0,0,0]],["Apollo",["Solar Arrow",3,2,10,0,0,0],["Healing Hymn",3,3,0,18,0.3,0],["Solar Ascension",7,0,18,9,0,0]],["Artemis",["Moonlit Arrow",3,2,11,0,0,0],["Forest Sanctuary",3,3,0,8,0.75,0],["Lunar Hunt",7,0,24,0,0.2,0]],["Hermes",["Gale Strike",3,2,8,0,0.35,0],["Winged Escape",3,3,0,6,0.9,0],["Celestial Rush",7,0,21,0,0.4,0]],["Aphrodite",["Enchanted Rose",3,2,7,0,0,3],["Divine Grace",3,3,0,18,0.4,0],["Charm of Olympus",7,0,15,10,0,3]],["Hera",["Royal Decree",3,2,9,0,0,2],["Peacock's Guard",3,3,0,10,0.7,0],["Queen's Judgment",7,0,21,0,0.3,0]],["Hephaestus",["Forge Hammer",3,2,12,0,0,0],["Molten Armour",3,3,0,8,0.85,0],["Divine Forge",7,0,20,0,0.4,0]],["Demeter",["Thorn Vines",3,2,8,0,0,2],["Harvest Renewal",3,3,0,19,0.3,0],["Earth's Awakening",7,0,16,12,0,0]],["Dionysus",["Festival Spark",3,2,9,0,0,2],["Mystic Revel",3,3,0,14,0.55,0],["Theatre of Chaos",7,0,21,0,0,3]],["Hestia",["Sacred Flame",3,2,9,0,0.25,0],["Hearth's Protection",3,3,0,16,0.65,0],["Eternal Hearth",7,0,15,14,0.3,0]],["Persephone",["Twilight Blossom",3,2,10,0,0,1],["Spring Renewal",3,3,0,16,0.45,0],["Queen of Two Worlds",7,0,20,8,0,0]]].map(([name,...moves])=>[name,moves.map(([name,cost,cd,bonus,heal,guard,drain],i)=>({id:'skill'+i,name,cost,cd,bonus,heal,guard,drain,ultimate:i===2,hit:bonus>0}))]));
+const simBasics=[{id:'attack',name:'Attack',cost:0,cd:0,bonus:0,heal:0,guard:0,drain:0,hit:true},{id:'defend',name:'Defend',cost:0,cd:0,bonus:0,heal:0,guard:.6,drain:0,hit:false},{id:'dodge',name:'Dodge',cost:0,cd:0,bonus:0,heal:0,guard:0,drain:0,hit:false}];
+const simMoves=f=>[...simBasics,...simAbilities[f.g.name]];
+const simAvailable=(f,m,turn)=>f.hp>0&&f.energy>=m.cost&&(!m.ultimate||!f.ultimateUsed)&&turn>=(f.ready[m.id]||0);
+const simFighter=(g,legendary)=>({g,legendary,stats:duelValues(g,legendary),hp:100,energy:4,ready:{},ultimateUsed:false});
+function newSim(player,enemy,arena,difficulty,legendary=false){
+ if(!catalogueData.includes(player)||!catalogueData.includes(enemy)||!Object.hasOwn(duelDifficulties,difficulty)||!['Neutral Arena',...catalogueData.map(g=>g.arena)].includes(arena))throw Error('Invalid battle settings');
+ return {player:simFighter(player,legendary),enemy:simFighter(enemy,false),arena,difficulty,turn:1,phase:'active',winner:null,log:[]};
+}
+function simDamage(attacker,defender,move,arena){
+ const [power,attack]=attacker.stats,defence=defender.stats[2];
+ return Math.max(1,Math.round((12+attack*.10+power*.035-defence*.065+move.bonus)*(attacker.g.arena===arena?1.1:1)));
+}
+function simAI(s,rng=Math.random){
+ const f=s.enemy,enemy=s.player,available=simMoves(f).filter(m=>simAvailable(f,m,s.turn));
+ if(s.difficulty==='mortal'||(s.difficulty==='demigod'&&rng()<.55))return available[Math.floor(rng()*available.length)];
+ const scores=available.map(m=>{
+ const damage=m.hit?simDamage(f,enemy,m,s.arena):0,heal=Math.min(100-f.hp,m.heal),protection=m.id==='dodge'?.7:m.guard;
+ const lethal=damage>=enemy.hp?30:0;
+ let score=damage+heal*.85+protection*(f.hp<30?20:8)+m.drain*(s.difficulty==='olympian'?2.8:1.5)+lethal-m.cost*.65;
+ if(m.ultimate&&enemy.hp>damage&&s.turn<4)score-=8;
+ if(s.difficulty==='olympian'&&m.hit&&enemy.hp<=damage)score+=12;
+ if(!m.hit&&!m.heal&&s.turn>25)score-=12;
+ return score;
+ });
+ const best=Math.max(...scores),choices=available.filter((m,i)=>scores[i]===best);return choices[Math.floor(rng()*choices.length)];
+}
+function simResolve(s,playerId,rng=Math.random){
+ if(s.phase!=='active')return false;
+ const p=s.player,a=s.enemy,pm=simMoves(p).find(m=>m.id===playerId);
+ if(!pm||!simAvailable(p,pm,s.turn))return false;
+ const am=simAI(s,rng),notes=[];
+ const prepare=(f,m)=>{
+  f.energy-=m.cost;if(m.cd)f.ready[m.id]=s.turn+m.cd+1;if(m.ultimate)f.ultimateUsed=true;
+  const healed=Math.min(100-f.hp,m.heal);f.hp+=healed;
+  notes.push(f.g.name+' uses '+m.name+(healed?' (+'+healed+' HP)':'')+'.');
+ };
+ prepare(p,pm);prepare(a,am);
+ const order=p.stats[3]>=a.stats[3]?[[p,pm,a,am],[a,am,p,pm]]:[[a,am,p,pm],[p,pm,a,am]];
+ for(const [f,m,target,tm] of order){
+  if(f.hp<=0||target.hp<=0||!m.hit)continue;
+  if(tm.id==='dodge'&&rng()<.7){notes.push(target.g.name+' dodges the attack!');continue;}
+  const damage=Math.max(1,Math.round(simDamage(f,target,m,s.arena)*(1-tm.guard)));
+  target.hp=Math.max(0,target.hp-damage);
+  const drain=Math.min(target.energy,m.drain);target.energy-=drain;
+  notes.push(target.g.name+' loses '+damage+' HP'+(drain?' and '+drain+' energy':'')+(tm.guard?' (guarded)':'')+'.');
+ }
+ s.log.push({turn:s.turn,text:notes.join(' ')});
+ if(p.hp===0||a.hp===0||s.turn>=30){s.phase='finished';s.winner=p.hp>a.hp?'player':p.hp<a.hp?'enemy':'draw';}
+ else{s.turn++;p.energy=Math.min(10,p.energy+2);a.energy=Math.min(10,a.energy+2);}
+ return true;
+}
+let simState=null;
+const simOptions=catalogueData.map(g=>'<option value="'+slug(g)+'">'+safe(g.name)+'</option>').join('');
+se('sim-player').innerHTML=simOptions;se('sim-enemy').innerHTML=simOptions;se('sim-player').value='ares';se('sim-enemy').value='zeus';
+se('sim-arena').innerHTML=['Neutral Arena',...new Set(catalogueData.map(g=>g.arena))].map(a=>'<option value="'+safe(a)+'">'+safe(a)+'</option>').join('');
+function simSelected(id){return catalogueData.find(g=>slug(g)===se(id).value);}
+function simSetupNote(){
+ const p=simSelected('sim-player'),a=simSelected('sim-enemy'),arena=se('sim-arena').value;
+ const names=[...new Set([p,a].filter(g=>g.arena===arena).map(g=>g.name))];
+ se('sim-setup-note').textContent=(names.length?'Home advantage: '+names.join(' & ')+' (+10% outgoing damage).':'No home advantage.')+(unlockedLegendNames().includes(p.name)?' Your '+p.name+' is Legendary (+5 stats).':'');
+}
+function simCard(f,label,s){
+ const g=f.g,l=legendaryData.find(l=>l.name===g.name);
+ return '<p class="duel-card-label">'+label+'</p>'+(f.legendary?legendVisual(g,l):godArtwork(g,true))+'<h3>'+safe(g.name)+'</h3><div class="sim-vitals"><div class="sim-meter-label"><span>Health</span><span>'+f.hp+' / 100</span></div><progress value="'+f.hp+'" max="100" aria-label="'+safe(g.name)+' health"></progress><div class="sim-meter-label"><span>Divine energy</span><span>'+f.energy+' / 10</span></div><progress class="sim-energy" value="'+f.energy+'" max="10" aria-label="'+safe(g.name)+' divine energy"></progress><p>'+ (g.arena===s.arena?'Home advantage · +10% damage':'Away from home')+(f.legendary?' · Legendary +5':'')+'</p><p>Ultimate: '+(f.ultimateUsed?'Used':'Available once')+'</p></div>';
+}
+function simDescription(m){
+ if(m.id==='attack')return 'Deal standard damage.';
+ if(m.id==='defend')return 'Reduce incoming damage by 60%.';
+ if(m.id==='dodge')return '70% chance to evade an attack.';
+ return [m.hit?'Attack with +'+m.bonus+' damage before modifiers':null,m.heal?'Heal up to '+m.heal+' HP':null,m.guard?'Reduce incoming damage by '+Math.round(m.guard*100)+'%':null,m.drain?'Drain up to '+m.drain+' energy':null].filter(Boolean).join(' · ')+'. '+m.cost+' energy'+(m.ultimate?' · once per battle':' · cooldown '+m.cd+' turns');
+}
+function renderSim(){
+ const s=simState;if(!s)return;
+ se('sim-setup').hidden=true;se('sim-match').hidden=false;se('sim-result').hidden=s.phase!=='finished';
+ se('sim-arena-title').textContent=s.arena;se('sim-turn').textContent='Turn '+s.turn+' / 30 · '+duelDifficulties[s.difficulty];
+ se('sim-player-card').innerHTML=simCard(s.player,'Your god',s);se('sim-enemy-card').innerHTML=simCard(s.enemy,'AI challenger',s);
+ se('sim-status').textContent=s.log.length?s.log.at(-1).text:'Choose a move. The AI chooses independently.';
+ se('sim-moves').innerHTML=simMoves(s.player).map(m=>{
+  const available=s.phase==='active'&&simAvailable(s.player,m,s.turn),wait=Math.max(0,(s.player.ready[m.id]||0)-s.turn);
+  const reason=s.phase==='finished'?'Battle finished':m.ultimate&&s.player.ultimateUsed?'Ultimate already used':wait?'Cooldown: '+wait+' turn'+(wait===1?'':'s'):s.player.energy<m.cost?'Not enough energy':'';
+  return '<button type="button" data-move="'+m.id+'" class="sim-move'+(m.ultimate?' ultimate':'')+'" '+(available?'':'disabled')+'><strong>'+safe(m.name)+'</strong><small>'+safe(simDescription(m))+'</small>'+(reason?'<small>'+safe(reason)+'</small>':'')+'</button>';
+ }).join('');
+ se('sim-log').innerHTML=s.log.slice().reverse().map(r=>'<li><strong>Turn '+r.turn+':</strong> '+safe(r.text)+'</li>').join('');
+ se('sim-quit').hidden=s.phase==='finished';
+ if(s.phase==='finished'){se('sim-result-title').textContent=s.winner==='player'?'Victory is yours!':s.winner==='enemy'?'The AI wins!':'A divine draw!';se('sim-result-text').textContent=s.player.g.name+' '+s.player.hp+' HP — '+s.enemy.hp+' HP '+s.enemy.g.name+' · '+s.turn+' turns.';se('sim-result').focus();}
+}
+function resetSim(){simState=null;se('sim-setup').hidden=false;se('sim-match').hidden=true;se('sim-result').hidden=true;simSetupNote();}
+for(const id of ['sim-player','sim-enemy','sim-arena'])se(id).addEventListener('change',simSetupNote);
+se('sim-form').addEventListener('submit',e=>{e.preventDefault();const p=simSelected('sim-player'),a=simSelected('sim-enemy');simState=newSim(p,a,se('sim-arena').value,se('sim-difficulty').value,unlockedLegendNames().includes(p.name));renderSim();});
+se('sim-moves').addEventListener('click',e=>{const b=e.target.closest('button[data-move]');if(b&&simState&&simResolve(simState,b.dataset.move))renderSim();});
+se('sim-replay').addEventListener('click',resetSim);
+se('sim-quit').addEventListener('click',()=>{if(confirm('Leave this battle?'))resetSim();});
+simSetupNote();
+
 function showPage(){
  const hash=location.hash;const selected=hash.startsWith('#god/')?catalogueData.find(g=>slug(g)===hash.slice(5)):null;
- const isCompare=hash==='#compare';const isRankings=hash==='#rankings';const isDuel=hash==='#duel';const isCollection=hash==='#collection';const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
- home.hidden=isCompare||isRankings||isDuel||isCollection||isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;comparePage.hidden=!isCompare;if(isCompare)renderCompare();rankingPage.hidden=!isRankings;if(isRankings)renderRankings();duelPage.hidden=!isDuel;legendCollection.hidden=!isCollection;if(isCollection)renderLegendCollection();else if(legendDialog.open)legendDialog.close();
+ const isBattle=hash==='#battle';const isCompare=hash==='#compare';const isRankings=hash==='#rankings';const isDuel=hash==='#duel';const isCollection=hash==='#collection';const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
+ home.hidden=isBattle||isCompare||isRankings||isDuel||isCollection||isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;simPage.hidden=!isBattle;if(isBattle&&!simState)simSetupNote();comparePage.hidden=!isCompare;if(isCompare)renderCompare();rankingPage.hidden=!isRankings;if(isRankings)renderRankings();duelPage.hidden=!isDuel;legendCollection.hidden=!isCollection;if(isCollection)renderLegendCollection();else if(legendDialog.open)legendDialog.close();
  if(selected)renderGod(selected);
- const active=isCompare?'#compare':isRankings?'#rankings':isDuel?'#duel':isCollection?'#collection':isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
+ const active=isBattle?'#battle':isCompare?'#compare':isRankings?'#rankings':isDuel?'#duel':isCollection?'#collection':isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
  document.querySelectorAll('nav a').forEach(link=>{if(link.getAttribute('href')===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- document.title=(isCompare?'Compare Gods':isRankings?'God Rankings':isDuel?'Divine Duel':isCollection?'Divine Collection':selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
+ document.title=(isBattle?'Battle Simulator':isCompare?'Compare Gods':isRankings?'God Rankings':isDuel?'Divine Duel':isCollection?'Divine Collection':selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
 }
 window.addEventListener('hashchange',()=>{showPage();window.scrollTo(0,0);});showPage();
 
