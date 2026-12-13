@@ -129,6 +129,12 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 @media(max-width:600px){.arena-preview{min-height:230px}.arena-preview-copy{padding:12px}.arena-preview-copy p{font-size:13px}.arena-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-arena.arena-stage{min-height:270px;padding:12px 7px;gap:5px}.arena-stage .duel-versus{padding:5px;font-size:12px}.arena-stage .duel-card{border-width:1px}}
 
 .titan-emblem{position:relative;background:radial-gradient(ellipse at 50% 35%,var(--god-color),#24314a 45%,#0b1224 85%);isolation:isolate}.titan-emblem::before,.titan-emblem::after{content:"";position:absolute;width:70%;aspect-ratio:1;border:2px solid #efd5a8;border-radius:50%;opacity:.4;transform:rotate(45deg)}.titan-emblem::after{width:53%;border:4px double #f9dfb0}.titan-emblem-inner{position:relative;font-size:clamp(40px,7vw,85px);text-shadow:0 4px 20px #000;z-index:1}.titan-art-label{position:absolute;bottom:12px;left:0;right:0;text-align:center;font: bold 12px system-ui,sans-serif;letter-spacing:.25em;color:#ffe5ad}.titan-mini{display:inline-grid;place-items:center;width:35px;height:44px;background:#34465b;border:1px solid #ad905e;border-radius:4px;font-size:22px;flex-shrink:0}
+
+/* The elder generation has its own bronze and cosmic-purple identity. */
+.titan-catalogue{padding:clamp(14px,3vw,32px);border:3px double #ae8252;border-radius:12px;background:radial-gradient(ellipse at 50% 0%,#403052,#161a30 44%,#0b1423 100%);box-shadow:0 14px 40px #0005}
+.titan-catalogue h1{color:#ffd9ac}.titan-catalogue .eyebrow{color:#dbb58d}.titan-catalogue .god-card{border-color:#ad8256;background:#1d1e33}.titan-catalogue .god-body h2{color:#f8d3a1}.titan-catalogue .god-card:hover{border-color:#ffe1b4}
+.titan-emblem.portrait-ready::before,.titan-emblem.portrait-ready::after,.titan-emblem.portrait-ready .titan-art-label{display:none}.titan-emblem.portrait-ready .god-portrait{z-index:2;object-position:50% 25%}.profile-card .titan-emblem.portrait-ready .god-portrait{object-fit:contain}
+.roster-thumb{position:relative;display:inline-grid;place-items:center;width:35px;height:44px;flex-shrink:0}.roster-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:1px solid #ad905e;border-radius:4px;opacity:0}.roster-thumb.portrait-ready img{opacity:1}.roster-thumb.portrait-ready .titan-mini{visibility:hidden}
 </style>
 </head>
 <body>
@@ -174,7 +180,7 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <p><a href="#home">← Back to Olympus</a></p></section>
 <section id="meet-gods" class="catalogue" aria-labelledby="catalogue-title" hidden>
 <p class="eyebrow">The divine pantheon · 15 characters</p><h1 id="catalogue-title">Meet the Gods</h1><p class="catalogue-intro">From the heights of Olympus to the depths of the underworld, discover the stories, symbols and powers of the Greek gods. Choose a card to reveal its full profile.</p><p><a class="button secondary" href="#titans">Meet the 15 Titans →</a></p><div id="god-grid" class="god-grid"></div><p class="game-note">The scores are our own mythology-inspired game ratings, not historical measurements. God Rating is the rounded average of Power, Attack, Defence and Speed.</p></section>
-<section id="meet-titans" class="catalogue" aria-labelledby="titans-title" hidden><p class="eyebrow">The elder generation · 15 Titans</p><h1 id="titans-title">Meet the Titans</h1><p class="catalogue-intro">Discover the twelve original Titans and three younger Titans: Atlas, Prometheus and Epimetheus. Challenge the gods in Divine Duel and the Battle Simulator.</p><div class="rank-actions"><a class="button" href="#battle">Battle with Titans →</a><a class="button secondary" href="#gods">Meet the Gods</a></div><div id="titan-grid" class="god-grid"></div><p class="game-note">Game scores, powers and home arenas are creative interpretations. Read <a href="https://www.theoi.com/Text/HesiodTheogony.html">Hesiod’s Theogony</a> for the traditional divine family.</p></section>
+<section id="meet-titans" class="catalogue titan-catalogue" aria-labelledby="titans-title" hidden><p class="eyebrow">The elder generation · 15 Titans</p><h1 id="titans-title">Meet the Titans</h1><p class="catalogue-intro">Discover the twelve original Titans and three younger Titans: Atlas, Prometheus and Epimetheus. Challenge the gods in Divine Duel and the Battle Simulator.</p><div class="rank-actions"><a class="button" href="#battle">Battle with Titans →</a><a class="button secondary" href="#gods">Meet the Gods</a></div><div id="titan-grid" class="god-grid"></div><p class="game-note">Game scores, powers and home arenas are creative interpretations. Read <a href="https://www.theoi.com/Text/HesiodTheogony.html">Hesiod’s Theogony</a> for the traditional divine family.</p></section>
 <section id="god-profile" class="profile" aria-labelledby="profile-name" hidden>
 <a id="profile-back" href="#gods">← All 15 gods</a><div id="profile-content"></div><div id="profile-nav" class="profile-nav"></div></section>
 <section id="divine-collection" class="legendary-page" aria-labelledby="collection-title" hidden>
@@ -246,11 +252,15 @@ const slug=g=>g.name.toLowerCase();
 const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const statLabels=['Power','Attack','Defence','Speed','God Rating'];
 const catalogue=document.getElementById('meet-gods'),profile=document.getElementById('god-profile');
+const titanPortraits=new Set(['cronus','hyperion','oceanus','themis','theia','rhea','atlas','iapetus','crius','phoebe']);
+function hasPortrait(g){return g.type!=='titan'||titanPortraits.has(slug(g));}
 function godArtwork(g,detail=false){
- if(g.type==='titan')return '<div class="god-emblem portrait-frame titan-emblem" style="--god-color:'+g.color+'"><span class="titan-emblem-inner" aria-hidden="true">'+safe(g.symbol)+'</span><span class="titan-art-label">TITAN</span></div>';
- const alt=safe(g.name+' — original fantasy illustration');
+ const titan=g.type==='titan',alt=safe(g.name+' — original fantasy illustration');
  const src='./images/'+slug(g)+'.webp';
- return '<div class="god-emblem portrait-frame" style="--god-color:'+g.color+'"><span class="portrait-fallback" aria-hidden="true">'+safe(g.symbol)+'</span><img class="god-portrait" src="'+src+'" alt="'+alt+'" '+(detail?'':'loading="lazy" ')+'decoding="async" onload="this.parentElement.classList.add(\'portrait-ready\')" onerror="this.hidden=true"></div>';
+ return '<div class="god-emblem portrait-frame'+(titan?' titan-emblem':'')+'" style="--god-color:'+g.color+'"><span class="portrait-fallback'+(titan?' titan-emblem-inner':'')+'" aria-hidden="true">'+safe(g.symbol)+'</span>'+(titan?'<span class="titan-art-label">TITAN</span>':'')+(hasPortrait(g)?'<img class="god-portrait" src="'+src+'" alt="'+alt+'" '+(detail?'':'loading="lazy" ')+'decoding="async" onload="this.parentElement.classList.add(\'portrait-ready\')" onerror="this.hidden=true">':'')+'</div>';
+}
+function rosterThumb(g){
+ return '<span class="roster-thumb" aria-hidden="true"><span class="titan-mini">'+safe(g.symbol)+'</span>'+(hasPortrait(g)?'<img src="./images/'+slug(g)+'.webp" alt="" loading="lazy" decoding="async" onload="this.parentElement.classList.add(\'portrait-ready\')" onerror="this.hidden=true">':'')+'</span>';
 }
 const rosterGroup=g=>catalogueData.filter(x=>(x.type==='titan')===(g.type==='titan'));
 function rosterCards(members){return members.map(g=>'<a class="god-card" href="#god/'+slug(g)+'" style="--god-color:'+g.color+'">'+godArtwork(g)+'<div class="god-body"><h2>'+safe(g.name)+'</h2><p class="god-subtitle">'+safe(g.title)+'</p><div class="rating"><span>God Rating</span><strong>'+godRating(g)+'</strong></div></div></a>').join('');}
@@ -361,7 +371,7 @@ let duelState=null;
 function duelMode(){return de('duel-form').querySelector('input[name="duel-mode"]:checked').value;}
 function updateDuelPicker(){
  const mode=duelMode(),need=mode==='deck'?5:mode==='champion'?1:0;de('duel-picker').hidden=!need;
- if(need){de('duel-picker-label').textContent=need===5?'Select exactly five gods. Your deck will be shuffled.':'Select one champion.';de('duel-picks').innerHTML=catalogueData.map(g=>'<label class="duel-pick"><input type="'+(need===1?'radio':'checkbox')+'" name="duel-god" value="'+slug(g)+'">'+(g.type==='titan'?'<span class="titan-mini" aria-hidden="true">'+safe(g.symbol)+'</span>':'<img src="./images/'+slug(g)+'.webp" alt="" loading="lazy">')+'<span>'+safe(g.name)+'</span></label>').join('');}
+ if(need){de('duel-picker-label').textContent=need===5?'Select exactly five gods. Your deck will be shuffled.':'Select one champion.';de('duel-picks').innerHTML=catalogueData.map(g=>'<label class="duel-pick"><input type="'+(need===1?'radio':'checkbox')+'" name="duel-god" value="'+slug(g)+'">'+rosterThumb(g)+'<span>'+safe(g.name)+'</span></label>').join('');}
  else de('duel-picks').replaceChildren();
  updateDuelSelection();
 }
@@ -428,7 +438,7 @@ function renderRankings(){
  document.getElementById('rank-description').textContent=leaders.map(r=>r.g.name).join(' & ')+' '+(leaders.length===1?'leads':'share the lead')+' in '+label+' with '+leaders[0].score+'/100.';
  // Show every god in the top three positions, including ties.
  document.getElementById('rank-podium').innerHTML=rows.filter(r=>r.position<=3).map(({g,score,position})=>'<a class="rank-medal" style="--medal:'+medals[position-1]+'" href="#god/'+slug(g)+'"><span class="rank-medal-label">#'+position+(rows.filter(r=>r.position===position).length>1?' · TIED':'')+'</span>'+godArtwork(g)+'<div class="rank-medal-info"><h2>'+safe(g.name)+'</h2><strong>'+score+'</strong><small>'+label+' / 100</small></div></a>').join('');
- document.getElementById('rank-rows').innerHTML=rows.map(({g,position})=>'<tr><td class="rank-number">'+position+'</td><th scope="row"><a class="rank-god-link" href="#god/'+slug(g)+'">'+(g.type==='titan'?'<span class="titan-mini" aria-hidden="true">'+safe(g.symbol)+'</span>':'<img src="./images/'+slug(g)+'.webp" alt="" loading="lazy" decoding="async">')+''+safe(g.name)+'</a></th>'+[...g.stats,godRating(g)].map((v,j)=>'<td'+(j===i?' class="rank-highlight"':'')+'>'+v+'</td>').join('')+'</tr>').join('');
+ document.getElementById('rank-rows').innerHTML=rows.map(({g,position})=>'<tr><td class="rank-number">'+position+'</td><th scope="row"><a class="rank-god-link" href="#god/'+slug(g)+'">'+rosterThumb(g)+''+safe(g.name)+'</a></th>'+[...g.stats,godRating(g)].map((v,j)=>'<td'+(j===i?' class="rank-highlight"':'')+'>'+v+'</td>').join('')+'</tr>').join('');
 }
 document.getElementById('rank-categories').addEventListener('click',e=>{const b=e.target.closest('button[data-rank]');if(!b)return;const i=Number(b.dataset.rank);if(Number.isInteger(i)&&i>=0&&i<5){activeRanking=i;renderRankings();}});
 
