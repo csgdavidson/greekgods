@@ -101,10 +101,13 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 /* Olympus rankings */
 .rank-page{max-width:1120px;margin:auto}.rank-page h1{font-size:clamp(36px,6vw,68px)}.rank-categories{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}.rank-categories button{border:1px solid #ac8a4c;background:#18283c;color:#ffe4a9;border-radius:999px;padding:11px 17px;font:bold 15px Georgia,serif;cursor:pointer}.rank-categories button[aria-pressed=true]{color:#211607;background:linear-gradient(#fff0bb,#cf9c49);border-color:#f4d18b}.rank-categories button:hover{box-shadow:0 0 14px #d6ad5d55}.rank-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0;align-items:stretch}.rank-medal{position:relative;display:flex;flex-direction:column;border:2px solid var(--medal);border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#26364c,#101c2e);text-decoration:none;color:#fff0cc;box-shadow:0 8px 30px #0006;min-width:0}.rank-medal:first-child{box-shadow:0 0 25px #d5a54540,0 8px 30px #0006}.rank-medal .portrait-frame{aspect-ratio:4/4.4;border:0;border-bottom:1px solid var(--medal)}.rank-medal .god-portrait{object-position:50% 24%}.rank-medal-label{position:absolute;z-index:2;top:10px;left:10px;border:1px solid var(--medal);background:#0b1422e8;padding:7px 10px;font:bold 12px system-ui,sans-serif;letter-spacing:.08em;color:var(--medal);border-radius:5px}.rank-medal-info{padding:16px;text-align:center;flex:1}.rank-medal-info h2{font-size:clamp(21px,3vw,32px);margin:0;color:var(--medal)}.rank-medal-info strong{display:block;font-size:clamp(28px,4.5vw,44px);margin:5px 0 0}.rank-medal-info small{color:#d6deea}.rank-panel{border:1px solid #9c7d45;background:#101d30;border-radius:12px;padding:clamp(12px,2vw,22px);margin-top:24px}.rank-panel h2{margin:0;color:#ffe0a0;font-size:26px}.rank-panel p{line-height:1.6;color:#dce4ee}.rank-scroll{overflow-x:auto;max-width:100%;border:1px solid #455671;border-radius:8px}.rank-table{border-collapse:collapse;width:100%;min-width:660px;text-align:center;font-size:15px}.rank-table th,.rank-table td{padding:12px 10px;border-bottom:1px solid #3c4b62}.rank-table thead th{background:#22334b;color:#f6d693;font: bold 13px system-ui,sans-serif}.rank-table tbody tr:nth-child(even){background:#19293d}.rank-table tbody tr:last-child td{border-bottom:0}.rank-table th[aria-sort=descending],.rank-table td.rank-highlight{background:#554023;color:#fff1c6;font-weight:bold}.rank-table td:nth-child(2),.rank-table th:nth-child(2){text-align:left}.rank-god-link{display:inline-flex;align-items:center;gap:10px;color:#ffe6ac;text-decoration:none;font-weight:bold;white-space:nowrap}.rank-god-link:hover{text-decoration:underline}.rank-god-link img{width:36px;height:44px;object-fit:cover;border-radius:4px;border:1px solid #a98a53}.rank-number{font-weight:bold;color:#edc982}.rank-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.rank-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:600px){.rank-podium{gap:7px}.rank-medal-info{padding:10px 3px}.rank-medal-info h2{font-size:clamp(14px,4.2vw,23px)}.rank-medal-info small{font-size:11px}.rank-medal-label{font-size:9px;padding:5px;top:5px;left:5px}.rank-categories{gap:7px}.rank-categories button{font-size:13px;padding:9px 11px}.rank-actions .button{width:100%;text-align:center}}
 .legend-boost{font-size:.65em;color:#ffe39a;white-space:nowrap}
+
+.compare-page{max-width:1080px;margin:auto}.compare-page h1{font-size:clamp(36px,6vw,68px)}.compare-pickers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;background:#132136;border:1px solid #a88449;border-radius:12px;padding:18px;margin:22px 0}.compare-pickers label{display:block;color:#f3d28e;font-weight:bold;margin:0 0 8px}.compare-pickers select{width:100%;padding:12px;background:#0d192b;border:1px solid #ba9757;border-radius:8px;color:#fff3d9;font:16px Georgia,serif}.compare-pickers .compare-edition{font:14px/1.5 system-ui,sans-serif;margin:10px 0 0;color:#e6d8ba}.compare-edition input{accent-color:#edc774}.compare-edition small{display:block;font-size:12px;color:#c8d1df;margin-left:20px}.compare-swap{padding:9px 13px}.compare-arena{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;max-width:760px;margin:0 auto}.compare-card{border:2px solid var(--compare-color);border-radius:12px;overflow:hidden;background:#132137;min-width:0;text-align:center;align-self:stretch;box-shadow:0 7px 26px #0006}.compare-card .portrait-frame,.compare-card .legend-visual{aspect-ratio:4/4.5;min-height:0;border:0}.compare-card .legend-visual .portrait-frame{aspect-ratio:auto}.compare-card .compare-card-title{padding:12px}.compare-card h2{color:var(--compare-color);font-size:clamp(21px,4vw,32px);margin:0 0 5px}.compare-card a{font-size:14px}.compare-card p{margin:6px 0 0;font-size:13px;color:#dce2ed}.compare-vs{color:#efcc82;font-size:clamp(16px,3vw,28px);font-weight:bold}.compare-verdict{margin:20px 0;text-align:center;border:1px solid #b08b4b;border-radius:12px;background:linear-gradient(140deg,#3f3020,#152338);padding:20px;line-height:1.6}.compare-verdict strong{display:block;color:#ffdfa0;font-size:clamp(23px,4vw,36px)}.compare-verdict span{display:block;color:#e1e8f2}.compare-breakdown{background:#111f32;border:1px solid #997c47;border-radius:12px;padding:clamp(12px,3vw,26px)}.compare-breakdown h2{color:#f7d794;margin:0 0 20px}.compare-stat{margin:0 0 18px}.compare-stat:last-child{margin-bottom:0}.compare-stat-label{text-align:center;color:#f3d28e;font-weight:bold;font-size:15px;margin:0 0 7px}.compare-stat-line{display:grid;grid-template-columns:minmax(0,1fr) 52px 14px 52px minmax(0,1fr);align-items:center;gap:7px}.compare-track{height:12px;background:#34445a;border-radius:8px;overflow:hidden;display:flex}.compare-track.left{justify-content:flex-end}.compare-fill{height:100%;border-radius:8px;background:var(--compare-color)}.compare-num{font-size:21px;text-align:center;color:#f5f1e7;font-weight:bold;padding:4px 0;border:1px solid transparent;border-radius:5px}.compare-num.winner{color:#fff1bd;border-color:#d9b65f;background:#4e3b21}.compare-divider{text-align:center;color:#c3a873}.compare-stat-result{text-align:center;font:12px/1.4 system-ui,sans-serif;color:#d6dfeb;margin:6px 0 0}@media(max-width:600px){.compare-pickers{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:10px}.compare-swap{grid-row:2;grid-column:1/-1;justify-self:center}.compare-arena{gap:6px}.compare-card .compare-card-title{padding:8px 4px}.compare-card a,.compare-card p{font-size:12px}.compare-stat-line{grid-template-columns:minmax(0,1fr) 37px 9px 37px minmax(0,1fr);gap:4px}.compare-num{font-size:17px}.compare-track{height:10px}}
+
 </style>
 </head>
 <body>
-<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><a href="#duel">Battle of the Gods</a><a href="#rankings">Rankings</a><a href="#collection">Divine Collection</a></nav></header>
+<header><a class="brand" href="#home">🏛 Greek Gods</a><nav aria-label="Main navigation"><a href="#home" aria-current="page">Home</a><a href="#gods">Meet the Gods</a><a href="#quiz">Personality Quiz</a><a href="#duel">Battle of the Gods</a><a href="#rankings">Rankings</a><a href="#compare">Compare Gods</a><a href="#collection">Divine Collection</a></nav></header>
 <main>
 <section id="home" class="hero olympus-hero" aria-labelledby="welcome">
   <div class="olympus-scene" aria-hidden="true">
@@ -192,6 +195,14 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <div class="rank-scroll" tabindex="0" role="region" aria-label="Full rankings table, scroll horizontally if needed"><table class="rank-table"><caption class="rank-sr">All fifteen gods and their five game scores</caption><thead><tr><th scope="col">Rank</th><th scope="col">God</th><th scope="col" data-rank-col="0">Power</th><th scope="col" data-rank-col="1">Attack</th><th scope="col" data-rank-col="2">Defence</th><th scope="col" data-rank-col="3">Speed</th><th scope="col" data-rank-col="4">Rating</th></tr></thead><tbody id="rank-rows"></tbody></table></div>
 <p class="game-note">Equal scores share the same rank. God Rating is the rounded average of Power, Attack, Defence and Speed. This leaderboard compares standard cards; unlocked Legendary editions receive +5 in Divine Duel. These are mythology-inspired game scores, not historical measurements.</p></div>
 <div class="rank-actions"><a class="button" href="#duel">Challenge the gods →</a><a class="button secondary" href="#gods">Meet all 15 gods</a></div></section>
+<section id="compare-gods" class="compare-page" aria-labelledby="compare-title" hidden>
+<p class="eyebrow">Battle of the Gods · Head to head</p><h1 id="compare-title">Compare Gods</h1><p class="catalogue-intro">Which god would win? Choose two gods, compare their five divine statistics and discover where each has the advantage.</p>
+<div class="compare-pickers"><div><label for="compare-left">First god</label><select id="compare-left"></select><label class="compare-edition"><input type="checkbox" id="compare-left-legend"> Legendary edition <small id="compare-left-note"></small></label></div><button class="button secondary compare-swap" id="compare-swap" type="button" aria-label="Swap the two gods">⇄ Swap</button><div><label for="compare-right">Second god</label><select id="compare-right"></select><label class="compare-edition"><input type="checkbox" id="compare-right-legend"> Legendary edition <small id="compare-right-note"></small></label></div></div>
+<div id="compare-arena" class="compare-arena"></div><div id="compare-verdict" class="compare-verdict" role="status" aria-live="polite"></div>
+<div class="compare-breakdown"><h2>Divine statistics</h2><div id="compare-stat-list"></div></div>
+<p class="game-note">The verdict counts how many of the five game statistics each god wins. Equal scores count as draws. God Rating is the rounded average of the four main statistics, not an independent power. Legendary editions add +5 to each score (maximum 105) and must be unlocked in Divine Duel. This comparison does not predict the result of a real duel.</p>
+<div class="rank-actions"><a class="button" href="#duel">Play Divine Duel →</a><a class="button secondary" href="#rankings">View all rankings</a><a class="button secondary" href="#collection">Unlock legendary cards</a></div>
+</section>
 </main><footer>Greek Gods · A mythology adventure in development</footer>
 <script>
 const home=document.getElementById('home');const quiz=document.getElementById('quiz');
@@ -384,14 +395,54 @@ function renderRankings(){
 }
 document.getElementById('rank-categories').addEventListener('click',e=>{const b=e.target.closest('button[data-rank]');if(!b)return;const i=Number(b.dataset.rank);if(Number.isInteger(i)&&i>=0&&i<5){activeRanking=i;renderRankings();}});
 
+
+const comparePage=document.getElementById('compare-gods'),ce=id=>document.getElementById(id);
+function compareScores(a,b,aLegend=false,bLegend=false){
+ const av=duelValues(a,aLegend),bv=duelValues(b,bLegend);
+ const rows=av.map((left,i)=>({label:statLabels[i],left,right:bv[i],winner:left>bv[i]?'left':left<bv[i]?'right':'draw'}));
+ const leftWins=rows.filter(r=>r.winner==='left').length,rightWins=rows.filter(r=>r.winner==='right').length;
+ return {rows,leftWins,rightWins,draws:5-leftWins-rightWins,winner:leftWins>rightWins?'left':leftWins<rightWins?'right':'draw'};
+}
+const compareOptions=catalogueData.map(g=>'<option value="'+slug(g)+'">'+safe(g.name)+'</option>').join('');
+for(const side of ['left','right'])ce('compare-'+side).innerHTML=compareOptions;
+ce('compare-left').value='zeus';ce('compare-right').value='ares';
+function compareSelection(side,unlocked){
+ const g=catalogueData.find(g=>slug(g)===ce('compare-'+side).value)||catalogueData[0],toggle=ce('compare-'+side+'-legend'),allowed=unlocked.includes(g.name);
+ toggle.disabled=!allowed;if(!allowed)toggle.checked=false;
+ ce('compare-'+side+'-note').textContent=allowed?'Unlocked · +5 stats':'Locked · earn in Divine Duel';
+ return {g,legend:allowed&&toggle.checked};
+}
+function comparePortrait(g,legend){
+ const l=legendaryData.find(x=>x.name===g.name);
+ return '<article class="compare-card" style="--compare-color:'+g.color+'">'+(legend&&l?legendVisual(g,l):godArtwork(g,true))+'<div class="compare-card-title"><h2>'+safe(g.name)+'</h2><p>'+ (legend?'Legendary edition · +5':'Standard edition')+'</p><a href="#god/'+slug(g)+'">Full god profile →</a></div></article>';
+}
+function renderCompare(){
+ const unlocked=unlockedLegendNames(),a=compareSelection('left',unlocked),b=compareSelection('right',unlocked),r=compareScores(a.g,b.g,a.legend,b.legend);
+ ce('compare-arena').innerHTML=comparePortrait(a.g,a.legend)+'<div class="compare-vs" aria-hidden="true">VS</div>'+comparePortrait(b.g,b.legend);
+ const title=r.winner==='draw'?'An equal match!':(r.winner==='left'?a.g.name:b.g.name)+' has the advantage!';
+ ce('compare-verdict').innerHTML='<strong>'+safe(title)+'</strong><span>'+safe(a.g.name)+' '+r.leftWins+' – '+r.rightWins+' '+safe(b.g.name)+' · '+r.draws+' drawn '+(r.draws===1?'statistic':'statistics')+'</span>';
+ ce('compare-stat-list').innerHTML=r.rows.map(row=>{
+ const result=row.winner==='draw'?'Draw':(row.winner==='left'?a.g.name:b.g.name)+' leads by '+Math.abs(row.left-row.right);
+ return '<div class="compare-stat"><p class="compare-stat-label">'+safe(row.label)+'</p><div class="compare-stat-line"><div class="compare-track left" aria-hidden="true"><div class="compare-fill" style="--compare-color:'+a.g.color+';width:'+row.left/105*100+'%"></div></div><span class="compare-num'+(row.winner==='left'?' winner':'')+'" aria-label="'+safe(a.g.name)+' '+row.left+'">'+row.left+'</span><span class="compare-divider" aria-hidden="true">:</span><span class="compare-num'+(row.winner==='right'?' winner':'')+'" aria-label="'+safe(b.g.name)+' '+row.right+'">'+row.right+'</span><div class="compare-track" aria-hidden="true"><div class="compare-fill" style="--compare-color:'+b.g.color+';width:'+row.right/105*100+'%"></div></div></div><p class="compare-stat-result">'+safe(result)+'</p></div>';
+ }).join('');
+}
+for(const side of ['left','right']){
+ ce('compare-'+side).addEventListener('change',()=>{ce('compare-'+side+'-legend').checked=false;renderCompare();});
+ ce('compare-'+side+'-legend').addEventListener('change',renderCompare);
+}
+ce('compare-swap').addEventListener('click',()=>{
+ const left=ce('compare-left'),right=ce('compare-right'),a=ce('compare-left-legend'),b=ce('compare-right-legend');
+ [left.value,right.value]=[right.value,left.value];[a.checked,b.checked]=[b.checked,a.checked];renderCompare();
+});
+
 function showPage(){
  const hash=location.hash;const selected=hash.startsWith('#god/')?catalogueData.find(g=>slug(g)===hash.slice(5)):null;
- const isRankings=hash==='#rankings';const isDuel=hash==='#duel';const isCollection=hash==='#collection';const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
- home.hidden=isRankings||isDuel||isCollection||isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;rankingPage.hidden=!isRankings;if(isRankings)renderRankings();duelPage.hidden=!isDuel;legendCollection.hidden=!isCollection;if(isCollection)renderLegendCollection();else if(legendDialog.open)legendDialog.close();
+ const isCompare=hash==='#compare';const isRankings=hash==='#rankings';const isDuel=hash==='#duel';const isCollection=hash==='#collection';const isQuiz=hash==='#quiz';const isCatalogue=hash==='#gods'||(hash.startsWith('#god/')&&!selected);
+ home.hidden=isCompare||isRankings||isDuel||isCollection||isQuiz||isCatalogue||!!selected;quiz.hidden=!isQuiz;catalogue.hidden=!isCatalogue;profile.hidden=!selected;comparePage.hidden=!isCompare;if(isCompare)renderCompare();rankingPage.hidden=!isRankings;if(isRankings)renderRankings();duelPage.hidden=!isDuel;legendCollection.hidden=!isCollection;if(isCollection)renderLegendCollection();else if(legendDialog.open)legendDialog.close();
  if(selected)renderGod(selected);
- const active=isRankings?'#rankings':isDuel?'#duel':isCollection?'#collection':isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
+ const active=isCompare?'#compare':isRankings?'#rankings':isDuel?'#duel':isCollection?'#collection':isQuiz?'#quiz':isCatalogue||selected?'#gods':'#home';
  document.querySelectorAll('nav a').forEach(link=>{if(link.getAttribute('href')===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
- document.title=(isRankings?'God Rankings':isDuel?'Divine Duel':isCollection?'Divine Collection':selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
+ document.title=(isCompare?'Compare Gods':isRankings?'God Rankings':isDuel?'Divine Duel':isCollection?'Divine Collection':selected?selected.name:isQuiz?'Which Greek God Are You?':isCatalogue?'Meet the Gods':'Welcome to Olympus')+' | Greek Gods';
 }
 window.addEventListener('hashchange',()=>{showPage();window.scrollTo(0,0);});showPage();
 
