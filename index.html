@@ -100,6 +100,7 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 
 /* Olympus rankings */
 .rank-page{max-width:1120px;margin:auto}.rank-page h1{font-size:clamp(36px,6vw,68px)}.rank-categories{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}.rank-categories button{border:1px solid #ac8a4c;background:#18283c;color:#ffe4a9;border-radius:999px;padding:11px 17px;font:bold 15px Georgia,serif;cursor:pointer}.rank-categories button[aria-pressed=true]{color:#211607;background:linear-gradient(#fff0bb,#cf9c49);border-color:#f4d18b}.rank-categories button:hover{box-shadow:0 0 14px #d6ad5d55}.rank-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0;align-items:stretch}.rank-medal{position:relative;display:flex;flex-direction:column;border:2px solid var(--medal);border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#26364c,#101c2e);text-decoration:none;color:#fff0cc;box-shadow:0 8px 30px #0006;min-width:0}.rank-medal:first-child{box-shadow:0 0 25px #d5a54540,0 8px 30px #0006}.rank-medal .portrait-frame{aspect-ratio:4/4.4;border:0;border-bottom:1px solid var(--medal)}.rank-medal .god-portrait{object-position:50% 24%}.rank-medal-label{position:absolute;z-index:2;top:10px;left:10px;border:1px solid var(--medal);background:#0b1422e8;padding:7px 10px;font:bold 12px system-ui,sans-serif;letter-spacing:.08em;color:var(--medal);border-radius:5px}.rank-medal-info{padding:16px;text-align:center;flex:1}.rank-medal-info h2{font-size:clamp(21px,3vw,32px);margin:0;color:var(--medal)}.rank-medal-info strong{display:block;font-size:clamp(28px,4.5vw,44px);margin:5px 0 0}.rank-medal-info small{color:#d6deea}.rank-panel{border:1px solid #9c7d45;background:#101d30;border-radius:12px;padding:clamp(12px,2vw,22px);margin-top:24px}.rank-panel h2{margin:0;color:#ffe0a0;font-size:26px}.rank-panel p{line-height:1.6;color:#dce4ee}.rank-scroll{overflow-x:auto;max-width:100%;border:1px solid #455671;border-radius:8px}.rank-table{border-collapse:collapse;width:100%;min-width:660px;text-align:center;font-size:15px}.rank-table th,.rank-table td{padding:12px 10px;border-bottom:1px solid #3c4b62}.rank-table thead th{background:#22334b;color:#f6d693;font: bold 13px system-ui,sans-serif}.rank-table tbody tr:nth-child(even){background:#19293d}.rank-table tbody tr:last-child td{border-bottom:0}.rank-table th[aria-sort=descending],.rank-table td.rank-highlight{background:#554023;color:#fff1c6;font-weight:bold}.rank-table td:nth-child(2),.rank-table th:nth-child(2){text-align:left}.rank-god-link{display:inline-flex;align-items:center;gap:10px;color:#ffe6ac;text-decoration:none;font-weight:bold;white-space:nowrap}.rank-god-link:hover{text-decoration:underline}.rank-god-link img{width:36px;height:44px;object-fit:cover;border-radius:4px;border:1px solid #a98a53}.rank-number{font-weight:bold;color:#edc982}.rank-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.rank-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:600px){.rank-podium{gap:7px}.rank-medal-info{padding:10px 3px}.rank-medal-info h2{font-size:clamp(14px,4.2vw,23px)}.rank-medal-info small{font-size:11px}.rank-medal-label{font-size:9px;padding:5px;top:5px;left:5px}.rank-categories{gap:7px}.rank-categories button{font-size:13px;padding:9px 11px}.rank-actions .button{width:100%;text-align:center}}
+.legend-boost{font-size:.65em;color:#ffe39a;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -149,7 +150,7 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <a href="#gods">← All 15 gods</a><div id="profile-content"></div><div id="profile-nav" class="profile-nav"></div></section>
 <section id="divine-collection" class="legendary-page" aria-labelledby="collection-title" hidden>
 <p class="eyebrow">The vault of Olympus</p><h1 id="collection-title">Divine Collection</h1>
-<p class="catalogue-intro">Discover the 15 legendary editions. Each has its own animated divine power and the same statistics as its original card. Complete its challenge in Divine Duel to earn it.</p>
+<p class="catalogue-intro">Discover the 15 legendary editions. Each has its own animated divine power and a +5 boost to every statistic, including God Rating. Legendary scores can reach 105. Complete its challenge in Divine Duel to earn it.</p>
 <div class="collection-summary"><div><strong id="legend-count">0 / 15</strong><span>Legendary cards collected</span></div><progress id="legend-progress" value="0" max="15" aria-label="Legendary cards collected"></progress></div>
 <p class="collection-note">Complete matches in <a href="#duel">Divine Duel</a> to unlock cards. Your collection is saved in this browser; no account is needed.</p>
 <div class="collection-tools"><label for="legend-filter">Show</label><select id="legend-filter"><option value="all">All cards</option><option value="locked">Locked</option><option value="unlocked">Unlocked</option></select></div>
@@ -170,7 +171,7 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <div id="duel-picker" hidden><p id="duel-picker-label"></p><div id="duel-picks" class="duel-picks"></div></div>
 <p id="duel-setup-status" role="status"></p><button id="duel-start" type="submit" class="button">Enter the arena →</button>
 </form>
-<details class="duel-rules"><summary>How to play</summary><p>Each round compares one statistic. Higher wins a point; equal scores draw. You choose first, and the round winner chooses next (draws keep the current chooser). In deck modes, the top card is played automatically and used once. In Champion Mode, your champion stays for all five rounds. Most round wins takes the match. The AI cannot inspect your hidden card; Olympian can remember previously revealed cards. Legendary editions are cosmetic and never increase statistics. Finish a match to save challenge progress.</p></details>
+<details class="duel-rules"><summary>How to play</summary><p>Each round compares one statistic. Higher wins a point; equal scores draw. You choose first, and the round winner chooses next (draws keep the current chooser). In deck modes, the top card is played automatically and used once. In Champion Mode, your champion stays for all five rounds. Most round wins takes the match. The AI cannot inspect your hidden card; Olympian can remember previously revealed cards. Your unlocked Legendary editions automatically gain +5 in every statistic (up to 105). AI cards use standard scores. Legendary status is fixed at the start of each match. Finish a match to save challenge progress.</p></details>
 </div>
 <div id="duel-match" hidden>
 <div class="duel-score"><div><span>You</span><strong id="duel-you-score">0</strong></div><div><span id="duel-round">Round 1 / 5</span><small id="duel-mode-label"></small></div><div><span>AI</span><strong id="duel-ai-score">0</strong></div></div>
@@ -189,7 +190,7 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 <div id="rank-podium" class="rank-podium" aria-label="Top three positions"></div>
 <div class="rank-panel"><h2 id="rank-table-title">Overall leaderboard</h2><p id="rank-description" role="status" aria-live="polite"></p>
 <div class="rank-scroll" tabindex="0" role="region" aria-label="Full rankings table, scroll horizontally if needed"><table class="rank-table"><caption class="rank-sr">All fifteen gods and their five game scores</caption><thead><tr><th scope="col">Rank</th><th scope="col">God</th><th scope="col" data-rank-col="0">Power</th><th scope="col" data-rank-col="1">Attack</th><th scope="col" data-rank-col="2">Defence</th><th scope="col" data-rank-col="3">Speed</th><th scope="col" data-rank-col="4">Rating</th></tr></thead><tbody id="rank-rows"></tbody></table></div>
-<p class="game-note">Equal scores share the same rank. God Rating is the rounded average of Power, Attack, Defence and Speed. These are mythology-inspired game scores, not historical measurements.</p></div>
+<p class="game-note">Equal scores share the same rank. God Rating is the rounded average of Power, Attack, Defence and Speed. This leaderboard compares standard cards; unlocked Legendary editions receive +5 in Divine Duel. These are mythology-inspired game scores, not historical measurements.</p></div>
 <div class="rank-actions"><a class="button" href="#duel">Challenge the gods →</a><a class="button secondary" href="#gods">Meet all 15 gods</a></div></section>
 </main><footer>Greek Gods · A mythology adventure in development</footer>
 <script>
@@ -230,6 +231,13 @@ function recordDuelAchievements(increments){
  if(!legendCollection.hidden)renderLegendCollection();
  return true;
 }
+// A legendary edition adds five points to every base statistic, including a 100-point specialty.
+const legendaryBonus=5;
+const legendaryStats=g=>g.stats.map(v=>v+legendaryBonus);
+const legendaryRating=g=>Math.round(legendaryStats(g).reduce((sum,n)=>sum+n,0)/4);
+function unlockedLegendNames(progress=readLegendProgress()){
+ return legendaryData.filter(l=>progress[l.key]>=l.target).map(l=>l.name);
+}
 function legendVisual(g,l){
  const particles={lightning:'ϟ',waves:'≈',flames:'✦',runes:'◇',sun:'✧',moon:'☾',wind:'∿',petals:'❀',rainbow:'✧',leaves:'❧',sparks:'✦'};
  const effect=Array.from({length:7},(_,i)=>'<i style="--x:'+((i*37+12)%91)+'%;--y:'+((i*19+9)%76)+'%;--s:'+(15+i%3*7)+'px;--t:'+(3.4+i*.45)+'s;--d:-'+(i*.72)+'s">'+particles[l.kind]+'</i>').join('');
@@ -243,7 +251,7 @@ function renderLegendCollection(){
  const visible=legendaryData.filter(l=>filter==='all'||(filter==='unlocked')===(progress[l.key]>=l.target));
  document.getElementById('legend-grid').innerHTML=visible.length?visible.map(l=>{
   const g=catalogueData.find(g=>g.name===l.name),n=Math.min(progress[l.key],l.target),unlocked=n===l.target;
-  return '<article class="legend-card" style="--legend-color:'+l.color+';--legend-light:'+l.light+'">'+legendVisual(g,l)+'<div class="legend-body"><h2>'+safe(g.name)+'</h2><p class="legend-title">'+safe(l.title)+'</p><div class="legend-state">'+(unlocked?'✧ UNLOCKED':'🔒 LOCKED')+' · Rating '+godRating(g)+'</div><p class="legend-challenge">'+safe(l.challenge)+'</p><progress value="'+n+'" max="'+l.target+'" aria-label="'+safe(g.name)+' challenge progress"></progress><small>'+n+' / '+l.target+'</small><button class="button secondary" type="button" data-legend="'+slug(g)+'">Preview card</button></div></article>';
+  return '<article class="legend-card" style="--legend-color:'+l.color+';--legend-light:'+l.light+'">'+legendVisual(g,l)+'<div class="legend-body"><h2>'+safe(g.name)+'</h2><p class="legend-title">'+safe(l.title)+'</p><div class="legend-state">'+(unlocked?'✧ UNLOCKED':'🔒 LOCKED')+' · Rating '+legendaryRating(g)+' (+5)'+'</div><p class="legend-challenge">'+safe(l.challenge)+'</p><progress value="'+n+'" max="'+l.target+'" aria-label="'+safe(g.name)+' challenge progress"></progress><small>'+n+' / '+l.target+'</small><button class="button secondary" type="button" data-legend="'+slug(g)+'">Preview card</button></div></article>';
  }).join(''):'<p class="catalogue-intro">No cards in this category yet. Choose All cards to explore the vault.</p>';
 }
 const legendDialog=document.getElementById('legend-dialog');
@@ -252,7 +260,7 @@ document.getElementById('legend-grid').addEventListener('click',event=>{
  const button=event.target.closest('button[data-legend]');if(!button)return;
  const g=catalogueData.find(g=>slug(g)===button.dataset.legend);const l=legendaryData.find(l=>l.name===g?.name);if(!g||!l)return;
  const progress=readLegendProgress(),n=Math.min(progress[l.key],l.target);
- document.getElementById('legend-preview').innerHTML='<div class="legend-preview-grid" style="--legend-color:'+l.color+';--legend-light:'+l.light+'">'+legendVisual(g,l)+'<div><p class="eyebrow">Legendary edition · '+(n===l.target?'Unlocked':'Locked preview')+'</p><h2 id="legend-dialog-title">'+safe(g.name)+'</h2><p class="legend-title">'+safe(l.title)+'</p><p>'+safe(l.effect)+'</p>'+statLabels.map((label,i)=>'<div class="stat-row"><span>'+label+'</span><strong>'+([...g.stats,godRating(g)][i])+'/100</strong></div>').join('')+'<p><strong>Unlock challenge:</strong> '+safe(l.challenge)+'</p><p>Progress: '+n+' / '+l.target+'</p><p class="game-note">Legendary and standard cards have identical statistics.</p></div></div>';
+ document.getElementById('legend-preview').innerHTML='<div class="legend-preview-grid" style="--legend-color:'+l.color+';--legend-light:'+l.light+'">'+legendVisual(g,l)+'<div><p class="eyebrow">Legendary edition · '+(n===l.target?'Unlocked':'Locked preview')+'</p><h2 id="legend-dialog-title">'+safe(g.name)+'</h2><p class="legend-title">'+safe(l.title)+'</p><p>'+safe(l.effect)+'</p>'+statLabels.map((label,i)=>'<div class="stat-row"><span>'+label+'</span><strong>'+([...legendaryStats(g),legendaryRating(g)][i])+' <small class="legend-boost">(+5)</small></strong></div>').join('')+'<p><strong>Unlock challenge:</strong> '+safe(l.challenge)+'</p><p>Progress: '+n+' / '+l.target+'</p><p class="game-note">Legendary editions gain +5 points in every statistic. God Rating is recalculated from the boosted scores; the maximum is 105. Unlock the card to use its extra power in Divine Duel.</p></div></div>';
  legendDialog.showModal();
 });
 
@@ -262,15 +270,15 @@ const duelModes={random:'Random Deck',deck:'Build Your Deck',champion:'Champion 
 const duelDifficulties={mortal:'Mortal',demigod:'Demigod',god:'God',olympian:'Olympian'};
 const duelStatKeys=['powerWins','attackWins','defenceWins','speedWins','ratingWins'];
 const duelModeKeys={random:'randomWins',deck:'deckWins',champion:'championWins'};
-const duelValues=g=>[...g.stats,godRating(g)];
+const duelValues=(g,legendary=false)=>legendary?[...legendaryStats(g),legendaryRating(g)]:[...g.stats,godRating(g)];
 function duelShuffle(items,rng=Math.random){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function newDuel(mode,difficulty,chosen=[],rng=Math.random){
+function newDuel(mode,difficulty,chosen=[],rng=Math.random,unlocked=unlockedLegendNames()){
  if(!Object.hasOwn(duelModes,mode)||!Object.hasOwn(duelDifficulties,difficulty))throw Error('Invalid game settings');
  const need=mode==='deck'?5:mode==='champion'?1:0;
  if(need&&(chosen.length!==need||new Set(chosen).size!==need||chosen.some(g=>!catalogueData.includes(g))))throw Error('Invalid deck');
  const player=need?duelShuffle(chosen,rng):duelShuffle(catalogueData,rng).slice(0,5);
  const ai=duelShuffle(catalogueData.filter(g=>!player.includes(g)),rng).slice(0,5);
- return {mode,difficulty,player,ai,round:0,playerScore:0,aiScore:0,chooser:'player',history:[],phase:'choose',saved:false};
+ return {mode,difficulty,player,ai,legendary:new Set(unlocked.filter(name=>player.some(g=>g.name===name))),round:0,playerScore:0,aiScore:0,chooser:'player',history:[],phase:'choose',saved:false};
 }
 // AI receives only its own current card, difficulty and already revealed opponents.
 function duelAIChoice(card,difficulty,seen=[],rng=Math.random){
@@ -286,10 +294,10 @@ function duelAIChoice(card,difficulty,seen=[],rng=Math.random){
 const duelPlayer=s=>s.player[s.mode==='champion'?0:s.round];
 function duelResolve(s,stat){
  if(s.phase!=='choose'||s.round>=5||!Number.isInteger(stat)||stat<0||stat>4)return false;
- const p=duelPlayer(s),a=s.ai[s.round],pv=duelValues(p)[stat],av=duelValues(a)[stat];
+ const p=duelPlayer(s),a=s.ai[s.round],playerLegendary=s.legendary.has(p.name),pv=duelValues(p,playerLegendary)[stat],av=duelValues(a)[stat];
  const winner=pv>av?'player':pv<av?'ai':'draw';
  if(winner==='player')s.playerScore++;if(winner==='ai')s.aiScore++;
- s.history.push({round:s.round+1,player:p,ai:a,stat,pv,av,winner,chooser:s.chooser});
+ s.history.push({round:s.round+1,player:p,ai:a,playerLegendary,stat,pv,av,winner,chooser:s.chooser});
  if(winner!=='draw')s.chooser=winner;
  s.phase='revealed';return true;
 }
@@ -316,9 +324,9 @@ function updateDuelSelection(){
  de('duel-start').disabled=need>0&&count!==need;
  de('duel-setup-status').textContent=need?count+' / '+need+' selected':'';
 }
-function duelCard(g,owner,chosen=-1){
- const l=legendaryData.find(l=>l.name===g.name),unlocked=owner==='Your card'&&l&&readLegendProgress()[l.key]>=l.target;
- return '<p class="duel-card-label">'+owner+'</p>'+(unlocked?legendVisual(g,l):godArtwork(g,true))+'<h3>'+safe(g.name)+'</h3><div class="duel-card-stats">'+statLabels.map((label,i)=>'<div class="duel-card-stat'+(chosen===i?' chosen':'')+'"><span>'+label+'</span><strong>'+duelValues(g)[i]+'</strong></div>').join('')+'</div>';
+function duelCard(g,owner,chosen=-1,boosted=false){
+ const l=legendaryData.find(l=>l.name===g.name),unlocked=boosted&&!!l;
+ return '<p class="duel-card-label">'+owner+'</p>'+(unlocked?legendVisual(g,l):godArtwork(g,true))+'<h3>'+safe(g.name)+(unlocked?' <small class="legend-boost">+5</small>':'')+'</h3><div class="duel-card-stats">'+statLabels.map((label,i)=>'<div class="duel-card-stat'+(chosen===i?' chosen':'')+'"><span>'+label+'</span><strong>'+duelValues(g,unlocked)[i]+'</strong></div>').join('')+'</div>';
 }
 function renderDuel(){
  const s=duelState;if(!s)return;
@@ -326,11 +334,11 @@ function renderDuel(){
  if(s.phase==='finished'){finishDuel();return;}
  const revealed=s.phase==='revealed',last=revealed?s.history.at(-1):null,p=duelPlayer(s);
  de('duel-you-score').textContent=s.playerScore;de('duel-ai-score').textContent=s.aiScore;de('duel-round').textContent='Round '+(s.round+1)+' / 5';de('duel-mode-label').textContent=duelModes[s.mode]+' · '+duelDifficulties[s.difficulty];
- de('duel-player-card').innerHTML=duelCard(p,'Your card',last?.stat);
+ de('duel-player-card').innerHTML=duelCard(p,'Your card',last?.stat,s.legendary.has(p.name));
  de('duel-opponent-card').innerHTML=revealed?duelCard(last.ai,'AI card',last.stat):'<p class="duel-card-label">AI card</p><div class="duel-back"><span aria-hidden="true">🏛</span><small>Hidden challenger</small></div>';
  de('duel-turn-title').textContent=revealed?(last.winner==='player'?'You win the round!':last.winner==='ai'?'The AI wins the round':'A divine draw!'):(s.chooser==='player'?'Choose your statistic':'The AI chooses this round');
  de('duel-message').textContent=revealed?statLabels[last.stat]+': '+p.name+' '+last.pv+' vs '+last.ai.name+' '+last.av+'. '+(s.round===4?'The match is complete.':(s.chooser==='player'?'You choose next.':'The AI chooses next.')):(s.chooser==='player'?'Choose the strongest statistic for '+p.name+'. The opponent is hidden.':'Reveal the AI choice when you are ready.');
- de('duel-stat-buttons').innerHTML=!revealed&&s.chooser==='player'?statLabels.map((label,i)=>'<button class="duel-stat" type="button" data-stat="'+i+'">'+label+'<strong>'+duelValues(p)[i]+'</strong></button>').join(''):'';
+ de('duel-stat-buttons').innerHTML=!revealed&&s.chooser==='player'?statLabels.map((label,i)=>'<button class="duel-stat" type="button" data-stat="'+i+'">'+label+'<strong>'+duelValues(p,s.legendary.has(p.name))[i]+'</strong></button>').join(''):'';
  de('duel-ai-play').hidden=revealed||s.chooser!=='ai';de('duel-next').hidden=!revealed;de('duel-next').textContent=s.round===4?'See match results →':'Next round →';
  de('duel-history').innerHTML=s.history.length?s.history.map(r=>'<li>Round '+r.round+': '+safe(r.player.name)+' '+r.pv+' – '+r.av+' '+safe(r.ai.name)+' ('+statLabels[r.stat]+') · '+(r.winner==='player'?'You won':r.winner==='ai'?'AI won':'Draw')+'</li>').join(''):'<li>No rounds played yet.</li>';
 }
@@ -348,7 +356,7 @@ function resetDuel(){duelState=null;de('duel-setup').hidden=false;de('duel-match
 de('duel-form').addEventListener('change',e=>{if(e.target.name==='duel-mode')updateDuelPicker();else updateDuelSelection();});
 de('duel-form').addEventListener('submit',e=>{e.preventDefault();const chosen=[...de('duel-picks').querySelectorAll('input:checked')].map(i=>catalogueData.find(g=>slug(g)===i.value));try{duelState=newDuel(duelMode(),de('duel-difficulty').value,chosen);renderDuel();}catch{de('duel-setup-status').textContent='Choose the required number of gods to start.';}});
 de('duel-stat-buttons').addEventListener('click',e=>{const b=e.target.closest('button[data-stat]');if(b&&duelState?.chooser==='player'&&duelResolve(duelState,Number(b.dataset.stat)))renderDuel();});
-de('duel-ai-play').addEventListener('click',()=>{const s=duelState;if(s?.chooser==='ai'&&s.phase==='choose'){const stat=duelAIChoice(s.ai[s.round],s.difficulty,s.history.map(r=>r.player));if(duelResolve(s,stat))renderDuel();}});
+de('duel-ai-play').addEventListener('click',()=>{const s=duelState;if(s?.chooser==='ai'&&s.phase==='choose'){const stat=duelAIChoice(s.ai[s.round],s.difficulty,s.history.map(r=>r.playerLegendary?{...r.player,stats:legendaryStats(r.player)}:r.player));if(duelResolve(s,stat))renderDuel();}});
 de('duel-next').addEventListener('click',()=>{if(duelState&&duelAdvance(duelState))renderDuel();});
 de('duel-replay').addEventListener('click',resetDuel);
 de('duel-quit').addEventListener('click',()=>{if(confirm('Leave this unfinished duel? Challenge progress is saved only after completing a match.'))resetDuel();});
