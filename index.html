@@ -252,7 +252,7 @@ const slug=g=>g.name.toLowerCase();
 const safe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const statLabels=['Power','Attack','Defence','Speed','God Rating'];
 const catalogue=document.getElementById('meet-gods'),profile=document.getElementById('god-profile');
-const titanPortraits=new Set(['cronus','hyperion','oceanus','themis','theia','rhea','atlas','iapetus','crius','phoebe']);
+const titanPortraits=new Set(["cronus","rhea","oceanus","tethys","hyperion","theia","coeus","phoebe","crius","iapetus","themis","mnemosyne","atlas","prometheus","epimetheus"]);
 function hasPortrait(g){return g.type!=='titan'||titanPortraits.has(slug(g));}
 function godArtwork(g,detail=false){
  const titan=g.type==='titan',alt=safe(g.name+' — original fantasy illustration');
