@@ -107,6 +107,27 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 
 .sim-page{max-width:1080px;margin:auto}.sim-page h1{font-size:clamp(36px,6vw,68px)}.sim-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.sim-selects label{display:block;color:#ffe0a0;font-weight:bold;margin-bottom:8px}.sim-selects select{width:100%;padding:12px;border:1px solid #ba9757;border-radius:8px;background:#101c2d;color:#fff3d9;font:16px Georgia,serif}.sim-banner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;margin:18px 0;background:#182940;border:1px solid #ac884a;border-radius:10px;color:#ffe1a0}.sim-arena .portrait-frame,.sim-arena .legend-visual{aspect-ratio:5/4;min-height:0}.sim-arena .legend-visual .portrait-frame{aspect-ratio:auto}.sim-vitals{padding:12px;display:grid;gap:8px}.sim-meter-label{display:flex;justify-content:space-between;gap:6px;font: bold 13px system-ui,sans-serif;color:#ffe1a0}.sim-vitals progress{height:12px;margin:0;accent-color:#87ce83}.sim-vitals .sim-energy{accent-color:#c39cff}.sim-vitals p{font-size:12px;margin:0;color:#e5dfd3}.sim-moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.sim-move{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;background:#24354e;border:1px solid #aa8748;border-radius:9px;padding:13px;color:#fff0cb;cursor:pointer;font:16px Georgia,serif}.sim-move:hover:not(:disabled){background:#614922}.sim-move small{font:12px/1.5 system-ui,sans-serif;color:#e1e7f0}.sim-move:disabled{opacity:.55;cursor:not-allowed}.sim-move.ultimate{border:2px solid #f0ce84;background:linear-gradient(140deg,#64482c,#2a253b)}.sim-log{padding-left:25px;line-height:1.6;color:#e7edf5;max-height:280px;overflow:auto}.sim-log li{margin-bottom:10px}.sim-page #sim-status{line-height:1.6;color:#e4eaf2}@media(max-width:600px){.sim-selects,.sim-moves{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sim-selects select{padding:9px 5px;font-size:14px}.sim-move{padding:10px}.sim-vitals{padding:8px}.sim-meter-label{font-size:11px}}
 
+
+/* Scenic arena preview and battle backdrop */
+.arena-preview{position:relative;overflow:hidden;min-height:clamp(215px,36vw,365px);border:2px solid #c8a16a;border-radius:10px;margin:18px 0 12px;background:#19263a var(--arena-image) center/cover no-repeat;display:flex;align-items:flex-end;box-shadow:inset 0 0 30px #0006}
+.arena-preview::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d18f2,transparent 70%);pointer-events:none}
+.arena-preview-copy{position:relative;z-index:1;padding:18px 20px;max-width:760px}
+.arena-preview-copy strong{display:block;font-size:clamp(24px,4vw,40px);color:#ffe2a3;text-shadow:0 2px 6px #000}
+.arena-preview-copy p{margin:6px 0 0;line-height:1.5;color:#fff2db;text-shadow:0 1px 4px #000;font-size:15px}
+.arena-gallery-details{margin:12px 0 18px}.arena-gallery-details summary{cursor:pointer;color:#f3d18a;font-weight:bold;padding:9px 0}
+.arena-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:9px;margin-top:10px}
+.arena-thumb{display:flex;flex-direction:column;gap:0;overflow:hidden;border:1px solid #987b4c;border-radius:8px;background:#142238;color:#ffe6b1;cursor:pointer;padding:0;font:14px/1.35 Georgia,serif;text-align:center}
+.arena-thumb[aria-pressed=true]{border:2px solid #ffdf95;box-shadow:0 0 0 2px #b78d45}
+.arena-thumb-art{display:block;aspect-ratio:16/9;width:100%;background:#20334a var(--arena-image) center/cover no-repeat}
+.arena-thumb span:last-child{padding:8px 5px;width:100%}
+.sim-arena.arena-stage{position:relative;isolation:isolate;max-width:none;overflow:hidden;padding:clamp(15px,4vw,48px);border:2px solid #c7a064;border-radius:12px;min-height:360px;background:#182639 var(--arena-image) center/cover no-repeat}
+.sim-arena.arena-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#07101ec9,transparent 65%);pointer-events:none}
+.arena-stage .duel-card{background:#101c2be8;max-width:320px;width:100%;justify-self:center;box-shadow:0 12px 28px #0009}
+.arena-stage .duel-versus{padding:10px;border-radius:50%;background:#101928d9;border:1px solid #b69256;text-shadow:0 1px 3px #000}
+.arena-stage .portrait-frame,.arena-stage .legend-visual{aspect-ratio:5/4}
+.arena-stage .legend-visual .portrait-frame{aspect-ratio:auto}
+@media(max-width:600px){.arena-preview{min-height:230px}.arena-preview-copy{padding:12px}.arena-preview-copy p{font-size:13px}.arena-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-arena.arena-stage{min-height:270px;padding:12px 7px;gap:5px}.arena-stage .duel-versus{padding:5px;font-size:12px}.arena-stage .duel-card{border-width:1px}}
+
 </style>
 </head>
 <body>
@@ -208,9 +229,9 @@ main:has(#home:not([hidden])){max-width:1500px;padding:26px clamp(12px,2.5vw,36p
 </section>
 <section id="battle-simulator" class="sim-page" aria-labelledby="sim-title" hidden>
 <p class="eyebrow">Battle of the Gods · Turn-based arena</p><h1 id="sim-title">Battle Simulator</h1><p class="catalogue-intro">Choose your god, challenge the AI and master your divine powers. Every god has two special abilities and one ultimate.</p>
-<div id="sim-setup" class="duel-panel"><h2>Prepare for battle</h2><form id="sim-form"><div class="sim-selects"><div><label for="sim-player">Your god</label><select id="sim-player"></select></div><div><label for="sim-enemy">Opponent</label><select id="sim-enemy"></select></div><div><label for="sim-arena">Arena</label><select id="sim-arena"></select></div><div><label for="sim-difficulty">AI difficulty</label><select id="sim-difficulty"><option value="mortal">Mortal</option><option value="demigod">Demigod</option><option value="god">God</option><option value="olympian">Olympian</option></select></div></div><p id="sim-setup-note" class="game-note" role="status"></p><button class="button" type="submit">Enter the battle arena →</button></form>
+<div id="sim-setup" class="duel-panel"><h2>Prepare for battle</h2><form id="sim-form"><div class="sim-selects"><div><label for="sim-player">Your god</label><select id="sim-player"></select></div><div><label for="sim-enemy">Opponent</label><select id="sim-enemy"></select></div><div><label for="sim-arena">Arena</label><select id="sim-arena"></select></div><div><label for="sim-difficulty">AI difficulty</label><select id="sim-difficulty"><option value="mortal">Mortal</option><option value="demigod">Demigod</option><option value="god">God</option><option value="olympian">Olympian</option></select></div></div><div id="sim-arena-preview" class="arena-preview" role="img" aria-labelledby="sim-arena-preview-name sim-arena-description"><div class="arena-preview-copy"><strong id="sim-arena-preview-name"></strong><p id="sim-arena-description"></p></div></div><details class="arena-gallery-details"><summary>Explore all 14 arenas</summary><div id="sim-arena-gallery" class="arena-gallery"></div></details><p id="sim-setup-note" class="game-note" role="status"></p><button class="button" type="submit">Enter the battle arena →</button></form>
 <details class="duel-rules"><summary>Battle rules</summary><p>Both gods start with 100 HP and 4 divine energy (maximum 10). Gain 2 energy each turn after the first. Both choose an action; protective effects apply first, then attacks resolve in Speed order. Defend reduces incoming damage by 60%; Dodge has a 70% chance to evade. Special powers spend energy and have cooldowns. Ultimates cost 7 energy and can be used once. Home arenas boost outgoing damage by 10%, including both gods if they share an arena. Your unlocked Legendary cards have +5 stats; the AI uses standard editions. Reduce the enemy to 0 HP to win, or lead on HP after 30 turns. A tie is a draw. Divine Duel unlock challenges remain separate.</p></details></div>
-<div id="sim-match" hidden><div class="sim-banner"><strong id="sim-arena-title"></strong><span id="sim-turn"></span></div><div class="duel-arena sim-arena"><article id="sim-player-card" class="duel-card"></article><div class="duel-versus" aria-hidden="true">VS</div><article id="sim-enemy-card" class="duel-card"></article></div><div class="duel-panel"><h2>Choose your next move</h2><p id="sim-status" role="status" aria-live="polite"></p><div id="sim-moves" class="sim-moves"></div><div class="duel-actions"><button id="sim-quit" type="button" class="button secondary">Leave battle</button></div></div><div class="duel-panel"><h2>Battle history</h2><ol id="sim-log" class="sim-log" reversed></ol></div></div>
+<div id="sim-match" hidden><div class="sim-banner"><strong id="sim-arena-title"></strong><span id="sim-turn"></span></div><div id="sim-stage" class="duel-arena sim-arena arena-stage"><article id="sim-player-card" class="duel-card"></article><div class="duel-versus" aria-hidden="true">VS</div><article id="sim-enemy-card" class="duel-card"></article></div><div class="duel-panel"><h2>Choose your next move</h2><p id="sim-status" role="status" aria-live="polite"></p><div id="sim-moves" class="sim-moves"></div><div class="duel-actions"><button id="sim-quit" type="button" class="button secondary">Leave battle</button></div></div><div class="duel-panel"><h2>Battle history</h2><ol id="sim-log" class="sim-log" reversed></ol></div></div>
 <div id="sim-result" class="duel-panel duel-result" hidden tabindex="-1"><p class="eyebrow">The verdict of the arena</p><h2 id="sim-result-title"></h2><p id="sim-result-text"></p><div class="duel-actions"><button class="button" type="button" id="sim-replay">Battle again</button><a class="button secondary" href="#duel">Play Divine Duel</a></div></div>
 </section>
 </main><footer>Greek Gods · A mythology adventure in development</footer>
@@ -504,8 +525,67 @@ const simOptions=catalogueData.map(g=>'<option value="'+slug(g)+'">'+safe(g.name
 se('sim-player').innerHTML=simOptions;se('sim-enemy').innerHTML=simOptions;se('sim-player').value='ares';se('sim-enemy').value='zeus';
 se('sim-arena').innerHTML=['Neutral Arena',...new Set(catalogueData.map(g=>g.arena))].map(a=>'<option value="'+safe(a)+'">'+safe(a)+'</option>').join('');
 function simSelected(id){return catalogueData.find(g=>slug(g)===se(id).value);}
+
+/* Original vector panoramas. Each arena has its own landscape and architecture. */
+const arenaArt=(()=>{
+ const line=(d,fill,stroke='none',w=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const rect=(x,y,w,h,fill,rx=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>';
+ const circle=(x,y,r,fill,opacity=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" opacity="'+opacity+'"/>';
+ const ellipse=(x,y,rx,ry,fill,opacity=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" opacity="'+opacity+'"/>';
+ const group=(x,y,s,content)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+content+'</g>';
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const temple=(x,y,s,stone='#d9c5a0',shadow='#766a75',gold='#f8d895')=>group(x,y,s,
+ rect(-152,0,304,10,shadow)+rect(-143,-10,286,10,stone)+rect(-133,-20,266,10,gold)+rect(-120,-125,240,105,shadow)+
+ repeat(6,i=>rect(-120+i*43,-125,23,105,stone)+rect(-124+i*43,-126,31,8,gold)+rect(-123+i*43,-26,29,6,gold)+line('M'+(-112+i*43)+' -115v83','none',shadow,2))+
+ rect(-132,-140,264,13,gold)+line('M-143 -141 L0 -212 143 -141Z',stone,gold,3)+line('M-109 -148 L0 -192 109 -148Z',shadow)+circle(0,-163,12,gold)+rect(-139,-140,278,4,gold));
+ const ridge=(y,fill,offset=0)=>line('M0 '+(y-25)+' L85 '+(y-98)+' 166 '+(y-50)+' 260 '+(y-152+offset)+' 355 '+(y-68)+' 425 '+(y-115)+' 522 '+(y-27)+' 620 '+(y-102-offset)+' 712 '+(y-52)+' 800 '+(y-154)+' 910 '+(y-62)+' 1020 '+(y-113+offset)+' 1200 '+(y-40)+' V500 H0Z',fill);
+ const trees=(x,y,s,fill,leaf)=>group(x,y,s,rect(-4,-70,8,70,fill)+line('M0 -140L-28 -65H-18L-38 -28H38L18 -65H28Z',leaf));
+ const grove=(y,fill,leaf)=>repeat(13,i=>trees(i*100-20,y+(i%3)*9,.6+(i%4)*.18,fill,leaf));
+ const clouds=(fill)=>repeat(8,i=>ellipse(i*174-15,100+(i%3)*22,130,25+(i%2)*10,fill,.30));
+ const stars=(fill)=>repeat(42,i=>circle((i*179+39)%1200,(i*71+16)%220,1+(i%4)*.4,fill,.35+(i%3)*.2));
+ const water=(y,c1,c2)=>rect(0,y,1200,500-y,c1)+repeat(9,i=>line('M-40 '+(y+13+i*24)+' Q100 '+(y-2+i*24)+' 240 '+(y+13+i*24)+' T520 '+(y+13+i*24)+' T800 '+(y+13+i*24)+' T1080 '+(y+13+i*24)+' T1360 '+(y+13+i*24),'none',c2,2+i*.15));
+ const arch=(x,y,s,stone,inner)=>group(x,y,s,line('M-100 0V-135A100 100 0 0 1 100 -135V0H64V-135A64 64 0 0 0 -64 -135V0Z',stone)+line('M-64 0V-135A64 64 0 0 1 64 -135V0Z',inner)+rect(-112,-10,48,10,stone)+rect(64,-10,48,10,stone));
+ const columns=(y,stone,cap)=>repeat(8,i=>group(55+i*156,y,1,rect(-13,-142,26,142,stone)+rect(-20,-150,40,10,cap)+rect(-21,-9,42,9,cap)+line('M-6 -137v123 M6 -137v123','none',cap,2)));
+ const flames=(x,y,s,c)=>group(x,y,s,line('M-23 0Q-41 -34 -12 -65Q-19 -32 3 -40Q23 -69 17 -95Q59 -49 26 -14Q19 0 0 5Z',c)+line('M-9 2Q-18 -17 3 -45Q2 -19 13 -22Q24 -7 10 3Z','#ffe5a3'));
+ const floor=(fill)=>line('M0 390Q600 345 1200 390V500H0Z',fill)+repeat(9,i=>line('M600 365L'+(i*150-15)+' 500','none','#ffffff12',1));
+ const scene=(top,bottom,ground,glow,body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="'+top+'"/><stop offset="1" stop-color="'+bottom+'"/></linearGradient><radialGradient id="light"><stop stop-color="'+glow+'" stop-opacity=".65"/><stop offset="1" stop-color="'+glow+'" stop-opacity="0"/></radialGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>'+rect(0,0,1200,500,'url(#sky)')+ellipse(600,150,500,320,'url(#light)')+body+rect(0,0,1200,500,'url(#shade)')+'</svg>';
+ const data={
+ 'Neutral Arena':{desc:'A marble amphitheatre beneath a twilight sky. No god receives a home bonus.',art:scene('#182a49','#a98c82','#3e4755','#f5d799',stars('#d8e5ff')+ridge(330,'#3b4863')+ridge(370,'#25354d',30)+ellipse(600,367,520,75,'#8f8a89')+repeat(3,i=>ellipse(600,365-i*8,520-i*25,58-i*7,'none')+line('M'+(80+i*25)+' '+(365-i*8)+'Q600 '+(440-i*8)+' '+(1120-i*25)+' '+(365-i*8),'none','#d3b995',4))+columns(351,'#b8b6b4','#dfc99e')+floor('#424955'))},
+ 'Mount Olympus':{desc:'Golden temples above the clouds, with thunderbolts illuminating the divine mountain. Home of Zeus and Hera.',art:scene('#182d53','#8c9fb8','#344b65','#fff0ab',clouds('#e2e8f2')+ridge(350,'#5b7395')+ridge(420,'#354965',-15)+line('M0 435L125 383 240 391 380 314 485 326 600 289 760 341 900 370 1200 409V500H0Z','#455a77')+temple(600,333,1.24,'#d3d1c4','#777e91','#f8d18a')+temple(240,390,.55)+temple(970,405,.52)+line('M110 15l60 64-30 5 45 62-76-65 34-10z','#fff0b8')+line('M1035 4l-55 64 34 2-52 65 89-73-34-9z','#ffe4a1')+clouds('#d5d9e4'))},
+ 'Ocean Palace':{desc:'An underwater palace of turquoise marble, coral and sunlight filtering through the waves. Home of Poseidon.',art:scene('#062a52','#168a9b','#0b5260','#87fff0',repeat(7,i=>line('M'+(i*210-80)+' 0l90 0 155 380-105 10z','#aaffee14'))+ridge(380,'#176578')+temple(600,350,1.4,'#83d4ca','#1a6978','#b7f7dc')+temple(225,401,.68,'#77aca9','#195866','#b7e1c5')+temple(970,405,.68,'#77aca9','#195866','#b7e1c5')+water(407,'#0d5366','#58c6cd')+repeat(22,i=>circle((i*177+20)%1200,60+(i*47)%375,2+i%5,'#b6f8ee',.35))+repeat(8,i=>group(i*180-20,475,.65,line('M0 0Q10 -30 -3 -80M0 -20Q-25 -65 -38 -48M0 -40Q18 -76 28 -68','none',i%2?'#d58191':'#4ec7ac',9))))},
+ 'The Underworld':{desc:'A vast shadowed cavern, obsidian gates and violet ghostfire. Home of Hades and Persephone.',art:scene('#120d28','#46305b','#251d38','#c683ff',ridge(360,'#29203b')+line('M0 0H1200V45L1110 156 1060 65 940 195 872 55 790 125 720 25 650 100 550 10 460 120 370 35 280 185 190 72 90 155 0 40Z','#181124')+arch(600,395,1.52,'#554365','#1b1429')+arch(220,415,.82,'#443753','#1b1429')+arch(980,415,.82,'#443753','#1b1429')+water(420,'#2f234f','#a368de')+repeat(6,i=>flames(105+i*198,448,.58,'#af78ec')))},
+ 'Temple of Wisdom':{desc:'Ivory columns, olive groves and a grand temple on a quiet hill. Home of Athena.',art:scene('#213d59','#c7b5a0','#58675a','#fff0cc',clouds('#fff0d2')+ridge(340,'#788b84')+ridge(400,'#536e61')+grove(407,'#3d5249','#496d60')+temple(600,355,1.32,'#e2dac2','#8d8c84','#eacb88')+temple(170,423,.55)+temple(1030,423,.55)+floor('#526457'))},
+ 'Spartan Arena':{desc:'Bronze gates, crimson banners and stone stands beneath a fiery sunset. Home of Ares.',art:scene('#52263b','#e49358','#584039','#ffb665',circle(620,165,77,'#f9bc79',.86)+ridge(330,'#985b53')+ridge(390,'#5e3944')+arch(600,380,1.4,'#a4775a','#452a33')+columns(402,'#8d6a56','#d0a376')+repeat(6,i=>rect(95+i*201,190,5,168,'#654535')+line('M'+(100+i*201)+' 195h43v95l-21 -15-22 15Z','#963c44','#e3ac69',2))+floor('#624337')+repeat(4,i=>flames(80+i*345,459,.45,'#f28c48')))},
+ 'Temple of the Sun':{desc:'A radiant temple framed by a golden sunrise and polished marble. Home of Apollo.',art:scene('#665c78','#f3b778','#9a7653','#ffe78b',circle(600,142,94,'#fff2ba',.94)+repeat(12,i=>'<path d="M600 142l-9 -158h18Z" fill="#ffeab04a" transform="rotate('+i*30+' 600 142)"/>')+ridge(340,'#ad856d')+ridge(405,'#80695b')+temple(600,370,1.4,'#f5db9b','#a3815a','#fff3b9')+temple(220,415,.6)+temple(980,415,.6)+floor('#a18361'))},
+ 'Sacred Forest':{desc:'Ancient trees, silver moonlight and an enchanted woodland clearing. Home of Artemis.',art:scene('#142849','#426b76','#234c4b','#b8dfff',stars('#e3f4ff')+circle(810,94,53,'#e4f5ef')+ridge(370,'#284e60')+grove(421,'#1d3742','#254f4b')+repeat(8,i=>trees(i*170-30,500,1.4+(i%3)*.15,'#142c30','#1e3c3e'))+ellipse(600,463,342,68,'#5c8174')+repeat(26,i=>circle((i*239+70)%1200,220+(i*67)%245,2+i%2,'#dbf9bc',.7)))},
+ 'Winged Sanctuary':{desc:'Floating white shrines, open skies and wind-swept bridges. Home of Hermes.',art:scene('#285788','#a3d0dc','#809bb4','#ecf7ff',clouds('#eaf8ff')+repeat(6,i=>line('M'+(i*204-30)+' '+(340+(i%3)*36)+'l130 -18-34 84-50 40-46 -106Z','#56728d'))+temple(600,350,1.13,'#d8e7e7','#7f9cb4','#f2d69a')+temple(180,375,.65,'#cedcde','#7b9aae','#edd6ab')+temple(1000,390,.65,'#cedcde','#7b9aae','#edd6ab')+repeat(5,i=>line('M-60 '+(110+i*68)+'Q260 '+(45+i*68)+' 550 '+(110+i*68)+'T1260 '+(110+i*68),'none','#e6fcff80',3))+clouds('#d9f6ff'))},
+ 'Celestial Garden':{desc:'Rose-covered arches, fountains and luminous flowering gardens. Home of Aphrodite.',art:scene('#684866','#e0a2b0','#567167','#ffe3c4',clouds('#ffe8e2')+ridge(350,'#a485a4')+grove(415,'#506657','#628477')+arch(600,380,1.22,'#d7bcb4','#855b80')+arch(200,410,.7,'#d0a9ab','#855b80')+arch(1000,410,.7,'#d0a9ab','#855b80')+ellipse(600,433,232,45,'#72a7ad')+ellipse(600,421,185,28,'#b5cbd0')+line('M600 425Q570 365 600 345Q630 365 600 425Z','#d7f5f3')+repeat(55,i=>circle((i*173+12)%1200,290+(i*43)%205,3+i%5,i%2?'#f9bfd1':'#ce729d',.8)))},
+ 'Divine Forge':{desc:'A volcanic workshop with towering bronze machinery and molten rivers. Home of Hephaestus.',art:scene('#261d2b','#9c4b36','#3b3034','#ffb35d',ridge(360,'#533542')+ridge(420,'#352c3a')+arch(600,390,1.45,'#8c6550','#45232b')+rect(430,280,340,95,'#5d4140')+rect(506,303,188,46,'#ef8b4b',10)+repeat(4,i=>group(110+i*330,390,1,rect(-29,-180,58,180,'#66514c')+rect(-42,-185,84,16,'#aa7d56')+ellipse(0,-195,62,24,'#e6b07d',.28)))+water(434,'#a9412e','#ffba61')+repeat(6,i=>flames(i*205+42,445,.65,'#ff9d49')))},
+ 'Golden Fields':{desc:'Rolling wheat fields and a warm harvest sanctuary. Home of Demeter.',art:scene('#4b7490','#e9bd83','#93844a','#ffe8a3',circle(890,115,64,'#ffecb1',.85)+clouds('#ffedd0')+line('M0 315Q250 235 500 330T1200 310V500H0Z','#798b60')+line('M0 365Q220 290 530 370T1200 350V500H0Z','#b89a4e')+temple(600,337,.78,'#e0d2ac','#968b6c','#eccc83')+line('M0 415Q350 340 630 405T1200 390V500H0Z','#d1ae5c')+repeat(56,i=>group((i*37)%1200,420+(i*29)%85,.6+(i%4)*.12,line('M0 0v-55M0 -28l-10 -12M0 -42l10 -12','none','#8c713d',2)+ellipse(0,-55,4,11,'#ffe59a'))))},
+ 'Grand Theatre':{desc:'A grand Greek stage, purple curtains and rows of illuminated stone seats. Home of Dionysus.',art:scene('#242440','#85577c','#514153','#eec5a1',stars('#ffe5cb')+ridge(350,'#594b68')+arch(600,367,1.37,'#c4a18c','#4d315a')+columns(385,'#ad8a83','#e0be9c')+line('M0 0H1200V75Q1000 190 990 0H210Q200 190 0 75Z','#6c376c')+line('M0 0H150Q70 190 150 360H0Z','#783d73')+line('M1200 0H1050Q1130 190 1050 360H1200Z','#783d73')+floor('#624b62')+repeat(5,i=>line('M0 '+(405+i*19)+' Q600 '+(480+i*19)+' 1200 '+(405+i*19),'none','#b48f8d',3)))},
+ 'Sacred Hearth':{desc:'A peaceful hall of warm lanterns and a central sacred flame. Home of Hestia.',art:scene('#35283a','#c28a63','#624a42','#ffcf88',rect(0,65,1200,330,'#584454')+arch(600,395,1.38,'#a17d65','#3c303b')+columns(400,'#a58a79','#d7b18a')+floor('#675045')+ellipse(600,428,173,36,'#8e7463')+ellipse(600,413,142,24,'#d2a578')+rect(490,368,220,45,'#b68a65',8)+flames(600,370,1.55,'#f8a457')+repeat(6,i=>flames(70+i*212,324,.45,'#ffc477')))}
+ };
+ for(const a of Object.values(data))a.url='url("data:image/svg+xml,'+encodeURIComponent(a.art)+'")';
+ return data;
+})();
+function showArenaArt(el,arena){const entry=arenaArt[arena];if(!entry)return;el.style.setProperty('--arena-image',entry.url);el.dataset.arena=arena;}
+function renderArenaPreview(arena){
+ const entry=arenaArt[arena];if(!entry)return;
+ const el=se('sim-arena-preview');showArenaArt(el,arena);
+ se('sim-arena-preview-name').textContent=arena;
+ se('sim-arena-description').textContent=entry.desc;
+ se('sim-arena-gallery').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arena===arena)));
+}
+function buildArenaGallery(){
+ const names=[...se('sim-arena').options].map(o=>o.value);
+ se('sim-arena-gallery').innerHTML=names.map(name=>'<button type="button" class="arena-thumb" data-arena="'+safe(name)+'" aria-pressed="false"><span class="arena-thumb-art" aria-hidden="true"></span><span>'+safe(name)+'</span></button>').join('');
+ se('sim-arena-gallery').querySelectorAll('button').forEach(b=>showArenaArt(b.querySelector('.arena-thumb-art'),b.dataset.arena));
+ se('sim-arena-gallery').addEventListener('click',e=>{const b=e.target.closest('button[data-arena]');if(!b)return;se('sim-arena').value=b.dataset.arena;simSetupNote();});
+}
+
 function simSetupNote(){
  const p=simSelected('sim-player'),a=simSelected('sim-enemy'),arena=se('sim-arena').value;
+ renderArenaPreview(arena);
  const names=[...new Set([p,a].filter(g=>g.arena===arena).map(g=>g.name))];
  se('sim-setup-note').textContent=(names.length?'Home advantage: '+names.join(' & ')+' (+10% outgoing damage).':'No home advantage.')+(unlockedLegendNames().includes(p.name)?' Your '+p.name+' is Legendary (+5 stats).':'');
 }
@@ -522,6 +602,7 @@ function simDescription(m){
 function renderSim(){
  const s=simState;if(!s)return;
  se('sim-setup').hidden=true;se('sim-match').hidden=false;se('sim-result').hidden=s.phase!=='finished';
+ showArenaArt(se('sim-stage'),s.arena);
  se('sim-arena-title').textContent=s.arena;se('sim-turn').textContent='Turn '+s.turn+' / 30 · '+duelDifficulties[s.difficulty];
  se('sim-player-card').innerHTML=simCard(s.player,'Your god',s);se('sim-enemy-card').innerHTML=simCard(s.enemy,'AI challenger',s);
  se('sim-status').textContent=s.log.length?s.log.at(-1).text:'Choose a move. The AI chooses independently.';
@@ -540,6 +621,7 @@ se('sim-form').addEventListener('submit',e=>{e.preventDefault();const p=simSelec
 se('sim-moves').addEventListener('click',e=>{const b=e.target.closest('button[data-move]');if(b&&simState&&simResolve(simState,b.dataset.move))renderSim();});
 se('sim-replay').addEventListener('click',resetSim);
 se('sim-quit').addEventListener('click',()=>{if(confirm('Leave this battle?'))resetSim();});
+buildArenaGallery();
 simSetupNote();
 
 function showPage(){
